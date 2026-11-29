@@ -12,7 +12,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%}
 body{color:var(--ink);font:16px/1.6 Est,Tahoma,"Segoe UI",sans-serif;background:#0b1424;background-image:radial-gradient(circle at 30% 0%,#1f6f7a 0%,#14233b 50%,#0b1424 100%);background-attachment:fixed;min-height:100vh}
-.app{max-width:520px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:14px 20px 0}
+.app{max-width:520px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:14px 20px calc(170px + env(safe-area-inset-bottom))}
 .head{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
 .head b{color:#fff;font-size:14px}
 .prog{display:flex;gap:6px;margin:12px 0 0}
@@ -232,11 +232,7 @@ var T=[
  m:[['Dear Sir/Madam,','Hi Sarah,','پیام‌های کاری امروز ساده‌ان و طرف رو با اسمش صدا می‌زنن. «Dear Sir» خشک و قدیمی به نظر میاد.'],
     ['I am agree with you.','I agree with you.','agree خودش فعله و am نمی‌خواد. این یکی از رایج‌ترین اشتباه‌های ماست.'],
     ['I am waiting for your answer.','Looking forward to hearing from you.','جمله‌ی اول بی‌حوصله و طلبکارانه شنیده می‌شه. دومی مؤدب و گرمه.']],
- q:[['شروع درست برای پیام به مشتری‌ای به اسم Sarah کدومه؟',['Dear Sir,','Hi Sarah,','Hello my friend,'],1],
-    ['Looking forward to ___ from you.',['hear','hearing','heard'],1],
-    ['I ___ with your idea.',['agree','am agree','agreeing'],0],
-    ['معنی «Would you be open to a quick call?» چیه؟',['موافقید یه تماس کوتاه داشته باشیم؟','تماس شما باز است؟','الان زنگ می‌زنم.'],0],
-    ["I'm a designer ___ 5 years of experience.",['with','of','in'],0]],
+ q:[["شروع مناسب برای اولین پیام به مشتری‌ای به اسم Sarah کدومه؟", ["Hi Sarah,", "Hi dear Sarah,", "Hello Mrs. Sarah,"], 0], ["Looking forward to ___ from you.", ["hearing", "hear", "have heard"], 0], ["I'm a designer ___ 5 years of experience.", ["with", "who have", "of"], 0], ["معنی «Would you be open to a quick call?» چیه؟", ["موافقید یه تماس کوتاه داشته باشیم؟", "می‌تونید سریع زنگ بزنید؟", "خط تماستون الان آزاده؟"], 0], ["I've worked on similar projects ___ cafés and small shops.", ["for", "to", "from"], 0], ["Here's a quick ___ for your project:", ["idea", "advice", "informations"], 0], ["کدوم جمله برای آخر پیام بهتره؟", ["Looking forward to hearing from you.", "I am waiting for your answer.", "Please answer me soon."], 0], ["I saw your post ___ LinkedIn.", ["on", "in", "at"], 0]],
  x:"Hi Sarah,\n\nI came across your project for a new café logo, and it caught my attention.\nI'm a graphic designer with 5 years of experience, and I've designed logos for 20+ small businesses.\n\nHere's a quick idea: a warm, hand-drawn style that feels friendly and local.\nYou can see some of my work here: [link]\n\nWould you be open to a quick call this week?\n\nBest regards,\n[Your name]"},
 {id:'price',e:'💰',t:'پیشنهاد قیمت و مذاکره',s:'قیمت بده، ارزون نفروش',
  p:[['Based on the scope, my price is $[500].','با توجه به حجم کار، قیمت من [۵۰۰] دلاره.'],
@@ -250,11 +246,7 @@ var T=[
  m:[['The price is negotiable. Tell me your offer.','My price is $500. We could also start with a smaller package for $300.','وقتی خودتون عدد نگید، مشتری کمترین عدد رو می‌گه. به‌جاش گزینه بدید.'],
     ['I can give you discount.','I can give you a discount.','قبل از discount باید a بیاد.'],
     ['Please pay me the money.','Please send the 50% deposit so I can start.','جمله‌ی اول خام و بی‌ادبانه‌ست. دومی دقیق می‌گه چی و چرا.']],
- q:[['This ___ two rounds of revisions.',['includes','including','include'],0],
-    ['مشتری گفت «گرونه». بهترین جواب کدومه؟',["OK, I'll do it for half.",'To fit your budget, we could reduce the scope.','Sorry, bye.'],1],
-    ['I usually ask for 50% ___.',['upfront','before','first'],0],
-    ['معنی «Let me know if this works for you.» چیه؟',['بگید براتون مناسبه یا نه.','بگید کار می‌کنید یا نه.','بذارید بدونم کار می‌کنه.'],0],
-    ['I can give you ___ discount.',['a','the','an'],0]],
+ q:[["This price ___ two rounds of revisions.", ["includes", "is including", "include"], 0], ["مشتری گفت «گرونه». بهترین جواب کدومه؟", ["To fit your budget, we could reduce the scope.", "OK, I can do it for half the price.", "It's not expensive, it's a normal price."], 0], ["I usually ask for 50% ___.", ["upfront", "in front", "forward"], 0], ["معنی «Let me know if this works for you.» چیه؟", ["بگید براتون مناسبه یا نه.", "بگید این کار رو انجام می‌دید یا نه.", "بگید براتون کار کنم یا نه."], 0], ["I'll deliver the final files ___ 7 days.", ["within", "until", "since"], 0], ["I understand your budget ___ limited.", ["is", "are", "be"], 0], ["I can offer you ___ 10% discount.", ["a", "the", "an"], 0], ["معنی «two rounds of revisions» چیه؟", ["دو دور اصلاح", "دو بار دور زدن پروژه", "دو بازبینی کامل از اول"], 0]],
  x:"Hi Tom,\n\nThanks for the details. Based on the scope, my price is $500.\nThis includes 2 rounds of revisions, and I'll deliver the final files within 7 days.\nI usually ask for 50% upfront and the rest on delivery.\n\nIf the budget is tight, we could start with a smaller package for $300.\n\nLet me know if this works for you.\n\nBest,\n[Your name]"},
 {id:'meet',e:'🎥',t:'جلسه‌ی آنلاین',s:'معرفی، «تکرار کنید» و «منظورم اینه»',
  p:[['Hi everyone, thanks for having me.','سلام به همه، ممنون که دعوتم کردید.'],
@@ -268,11 +260,7 @@ var T=[
  m:[['Repeat please!','Sorry, could you repeat that, please?','جمله‌ی اول دستوری شنیده می‌شه. «Sorry» و «could you» مؤدبش می‌کنه.'],
     ["I didn't understand nothing.","I didn't understand that.",'توی انگلیسی دو منفی پشت هم نمیاد.'],
     ['My English is very bad, sorry.','Could you speak a bit more slowly?','خودتون رو کوچیک نکنید. فقط چیزی رو که لازم دارید بخواید.']],
- q:[['صدای طرف نمیاد. چی بگید؟',["Sorry, I think you're on mute.",'You are mute!','Speak!'],0],
-    ['Could you speak a bit more ___?',['slowly','slow','slower than'],0],
-    ['معنی «Just to make sure I understand…» چیه؟',['فقط برای اینکه مطمئن بشم درست فهمیدم…','فقط مطمئن باش که…','من مطمئنم که…'],0],
-    ["I didn't understand ___.",['that','nothing','no'],0],
-    ['Let me briefly ___ myself.',['introduce','present to','say'],0]],
+ q:[["صدای طرف نمیاد. چی بگید؟", ["Sorry, I think you're on mute.", "Sorry, your voice is closed.", "Sorry, you are silent."], 0], ["Could you speak a bit more ___?", ["slowly", "slow", "slowlier"], 0], ["معنی «Just to make sure I understand…» چیه؟", ["فقط برای اینکه مطمئن بشم درست فهمیدم…", "فقط مطمئن بشید که متوجه شدید…", "من مطمئنم که درست فهمیدم…"], 0], ["Sorry, I didn't ___ that. Could you say it again?", ["catch", "take", "reach"], 0], ["Let me briefly ___ myself.", ["introduce", "present me", "introduce to"], 0], ["چیزی رو نفهمیدید. درست‌ترین جمله کدومه؟", ["Sorry, could you repeat that, please?", "Sorry, can you say again?", "Please repeat again."], 0], ["What I ___ is, we need more time.", ["mean", "meaning", "am mean"], 0], ["اول جلسه، بعد از سلام، چی بگید؟", ["Thanks for taking the time to meet.", "Thanks for give me your time.", "Thank you for giving me meeting."], 0]],
  x:"Hi Anna,\n\nThanks for the call today. Here's a quick summary:\n- You'd like a new homepage design by March 10.\n- I'll send the first draft on Monday.\n- You'll share the brand colors and photos by Friday.\n\nJust to make sure I understood everything, please let me know if I missed anything.\n\nBest,\n[Your name]"},
 {id:'follow',e:'⏰',t:'پیگیری و یادآوری پرداخت',s:'محکم، ولی مؤدب',
  p:[['Just following up on my last message.','پیام قبلیم رو پیگیری می‌کنم.'],
@@ -286,11 +274,7 @@ var T=[
  m:[["Why you didn't pay?",'Could you let me know when the payment will be sent?','جمله‌ی اول هم از نظر دستوری غلطه، هم طلبکارانه‌ست.'],
     ['I send you the invoice yesterday.','I sent you the invoice yesterday.','برای گذشته، sent درسته.'],
     ['Please answer me ASAP!!!','Please let me know when you get a chance.','علامت تعجب زیاد، عصبانی و پرخاشگر دیده می‌شه.']],
- q:[['Just following ___ on my last message.',['up','on','back'],0],
-    ['I ___ you the invoice yesterday.',['sent','send','sending'],0],
-    ['برای اولین یادآوری، کدوم لحن بهتره؟',["Why you didn't pay?",'Friendly reminder: invoice #12 is due on March 5.','PAY NOW!!!'],1],
-    ['معنی «The payment is now 5 days overdue.» چیه؟',['پرداخت ۵ روز عقب افتاده.','۵ روز برای پرداخت وقت دارید.','۵ روز دیگه پرداخت کنید.'],0],
-    ['Thanks in ___!',['advance','before','ahead'],0]],
+ q:[["Just following ___ on my last message.", ["up", "back", "on"], 0], ["I ___ you the invoice yesterday.", ["sent", "send", "have sent"], 0], ["برای اولین یادآوری، کدوم لحن بهتره؟", ["Friendly reminder: invoice #12 is due on March 5.", "You didn't pay invoice #12 yet.", "Invoice #12 must be paid immediately."], 0], ["معنی «The payment is now 5 days overdue.» چیه؟", ["پرداخت ۵ روز عقب افتاده.", "۵ روز برای پرداخت وقت دارید.", "پرداخت ۵ روز دیگه انجام می‌شه."], 0], ["Thanks in ___!", ["advance", "before", "forward"], 0], ["I've attached the invoice for your ___.", ["convenience", "comfortable", "easy"], 0], ["Could you let me know when the payment ___ be sent?", ["will", "is", "would to"], 0], ["I wanted to check if you had a ___ to review the files.", ["chance", "time", "possibility"], 0]],
  x:"Hi Mark,\n\nJust a friendly reminder that invoice #12 for the logo project was due on March 5.\nI've attached it again for your convenience.\n\nCould you let me know when the payment will be sent?\nPlease let me know if there's any issue.\n\nThanks in advance!\n[Your name]"},
 {id:'feedback',e:'✏️',t:'جواب به اصلاحات و انتقاد',s:'آروم، حرفه‌ای، بدون کار مجانی',
  p:[["Thanks for the feedback, that's really helpful.",'ممنون از بازخوردتون، خیلی کمک کرد.'],
@@ -304,11 +288,7 @@ var T=[
  m:[['You are wrong.',"I see your point, but I'd suggest…",'مخالفت مستقیم رابطه رو خراب می‌کنه. اول نشون بدید شنیدید، بعد پیشنهاد بدید.'],
     ['I will do the changes.',"I'll make the changes.",'با changes فعل make میاد، نه do.'],
     ['No problem, I do everything you want.','Just to clarify, this would be the third round of revisions.','قول بی‌حد یعنی کار مجانی بی‌پایان. مؤدبانه حد رو یادآوری کنید.']],
- q:[["I'll ___ the changes.",['make','do','take'],0],
-    ['مشتری دور چهارم اصلاح رو مجانی می‌خواد. بهترین جواب؟',['Just to clarify, this would be the fourth round of revisions.','OK, no problem!','No.'],0],
-    ['معنی «I see your point.» چیه؟',['منظورتون رو متوجه می‌شم.','نقطه‌تون رو می‌بینم.','من نگاه می‌کنم.'],0],
-    ['مؤدبانه مخالفت کنید:',['You are wrong.',"I see your point, but I'd suggest keeping the blue.",'Blue is better, trust me.'],1],
-    ["Thanks for the ___, that's really helpful.",['feedback','feedbacks','feeding'],0]],
+ q:[["I'll ___ the changes and send a new version.", ["make", "build", "apply to"], 0], ["مشتری دور چهارم اصلاح رو مجانی می‌خواد. بهترین جواب؟", ["Just to clarify, this would be the fourth round of revisions.", "Sure, no problem, I will do it.", "Sorry, I cannot do any more changes."], 0], ["معنی «I see your point.» چیه؟", ["منظورتون رو متوجه می‌شم.", "نکته‌تون رو دیدم.", "کاملاً با شما موافقم."], 0], ["مؤدبانه مخالفت کنید:", ["I see your point, but I'd suggest keeping the blue.", "I think you are wrong about the blue.", "Blue is better, I'm sure."], 0], ["Thanks for the ___, that's really helpful.", ["feedback", "feedbacks", "feedbacking"], 0], ["Could you tell me a bit more about what you don't ___?", ["like", "liking", "likes"], 0], ["Additional revisions are billed ___ $30 per hour.", ["at", "with", "by"], 0], ["I'll send a new version ___ Thursday.", ["by", "until", "till"], 0]],
  x:"Hi Lisa,\n\nThanks for the feedback, that's really helpful.\nI'll make the changes to the menu and send a new version by Thursday.\n\nAbout the color: I see your point, but I'd suggest keeping the blue, because it matches your logo.\n\nJust to clarify, this will be the second round of revisions included in the price.\n\nBest,\n[Your name]"},
 {id:'profile',e:'🌍',t:'پروفایل Upwork یا LinkedIn',s:'معرفی‌ای که مشتری بیاره',
  p:[['I help [small businesses] [grow their sales] with [clear, modern design].','به [کسب‌وکارهای کوچیک] کمک می‌کنم با [طراحی مدرن] [فروششون رو بالا ببرن].'],
@@ -322,11 +302,7 @@ var T=[
  m:[['I am hardworking and responsible person.','I help small businesses grow with clear, modern design.','صفت‌های کلی رو همه می‌نویسن. بگید برای مشتری چه کاری می‌کنید.'],
     ['I have 5 years experience.','I have 5 years of experience.','بعد از years باید of بیاد.'],
     ['I am expert in Photoshop.',"I'm an expert in Photoshop.",'قبل از expert باید an بیاد.']],
- q:[['I have 5 years ___ experience.',['of','in','with'],0],
-    ['بهترین جمله‌ی اول پروفایل کدومه؟',['I am hardworking and responsible.','I help online shops sell more with clear product photos.','Hello, I am Ali.'],1],
-    ["I'm ___ expert in Photoshop.",['an','a','the'],0],
-    ['معنی «on-time delivery» چیه؟',['تحویل به‌موقع','تحویل سریع','تحویل رایگان'],0],
-    ["I've worked ___ 30+ clients.",['with','to','at'],0]],
+ q:[["I have 5 years ___ experience in UI design.", ["of", "in", "with"], 0], ["بهترین جمله‌ی اول پروفایل کدومه؟", ["I help online shops sell more with clear product photos.", "I am a hardworking and responsible photographer.", "I am a photographer and I love my job."], 0], ["I'm ___ expert in Photoshop.", ["an", "a", "the"], 0], ["معنی «on-time delivery» چیه؟", ["تحویل به‌موقع", "تحویل سریع", "تحویل در یک نوبت"], 0], ["I've worked ___ 30+ clients from 8 countries.", ["with", "for the", "to"], 0], ["Fluent ___ English and Persian", ["in", "at", "with"], 0], ["Recent result: ___ sign-ups by 25%.", ["increased", "raised up", "grew up"], 0], ["کدوم جمله مشتری رو بیشتر قانع می‌کنه؟", ["Recent result: increased sign-ups by 25%.", "I am very good at my job.", "I can do everything you need."], 0]],
  x:"I help small businesses grow their sales with clear, modern design.\n\n• 5+ years of experience in logo and brand design\n• Worked with 30+ clients from 8 countries\n• Recent result: a new menu design that increased café orders by 20%\n\nWhat I can do for you:\n• Logo and brand identity\n• Social media templates\n• Packaging design\n\nFast communication and on-time delivery. Fluent in English and Persian.\n\nSend me a message and let's talk about your project."}
 ];
 
@@ -335,25 +311,39 @@ var st={v:'home',t:0,s:0,q:0,qs:[],picked:null,score:0,P:{}};
 try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.P)st.P=d.P}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({P:st.P}))}catch(e){}}
 function pr(id){return st.P[id]||(st.P[id]={s:0,best:0,stars:0})}
+function isDone(p){return p.s>=4&&!!p.qd}
+Object.keys(st.P).forEach(function(k){var p=st.P[k];if(p.qd==null&&(p.best>0||p.stars>0))p.qd=1});
 function fa(n){return Number(n).toLocaleString('fa-IR')}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function ph(s){return esc(s).replace(/\[([^\]]+)\]/g,'<i class="ph">[$1]</i>')}
-function total(){var n=0;T.forEach(function(t){var p=st.P[t.id];if(p)n+=(p.best||0)*10+(p.s>=4?20:0)});return n}
+function total(){var n=0;T.forEach(function(t){var p=st.P[t.id];if(p)n+=(p.best||0)*10+(isDone(p)?20:0)});return n}
 function starsHtml(n){var h='';for(var i=0;i<3;i++)h+=i<n?'<i>★</i>':'★';return h}
 
 // speech: device voice, free and offline where available
 var canSay='speechSynthesis' in window;
+// prefer natural-sounding voices (Google, Natural/Neural, Siri, Samantha…) over old robotic ones like Microsoft David
+function bestVoice(){
+  var vs=[];try{vs=speechSynthesis.getVoices()}catch(e){}
+  vs=vs.filter(function(x){return /^en/i.test(x.lang)});if(!vs.length)return null;
+  function score(x){var n=x.name,s=0;
+    if(/^en(-|_)US/i.test(x.lang))s+=20;else if(/^en(-|_)(GB|AU|CA)/i.test(x.lang))s+=8;
+    if(/natural|neural|online/i.test(n))s+=60;if(/google/i.test(n))s+=50;if(/siri|premium|enhanced/i.test(n))s+=45;
+    if(/samantha|aria|jenny|guy|ava|allison|evan|zoe|serena|daniel/i.test(n))s+=25;
+    if(/microsoft (david|zira|mark)|desktop/i.test(n))s-=40;if(/compact|espeak/i.test(n))s-=30;
+    return s}
+  return vs.sort(function(a,b){return score(b)-score(a)})[0];
+}
 function say(text,slow){
   if(!canSay)return false;
   try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text.replace(/\[|\]/g,'').replace(/#/g,' number '));u.lang='en-US';u.rate=slow?0.6:0.95;
-  var v=speechSynthesis.getVoices().filter(function(x){return /^en(-|_)US/i.test(x.lang)})[0];if(v)u.voice=v;speechSynthesis.speak(u);return true}catch(e){return false}
+  var v=bestVoice();if(v){u.voice=v;u.lang=v.lang}speechSynthesis.speak(u);return true}catch(e){return false}
 }
 
 function home(){
   return '<div class="head"><span>جعبه ابزار جابگرید</span><b>انگلیسی کاری</b></div>'+
    '<div class="hero"><h1>انگلیسی برای موقعیت‌های واقعی کار</h1><div class="pts">⭐ '+fa(total())+'<small>امتیاز</small></div></div>'+
    '<p class="sub">یه موضوع انتخاب کن. هر موضوع ۴ مرحله داره: جمله‌ها با صدا، اشتباه‌های رایج، تمرین، و یه پیام کامل برای کپی.</p>'+
-   '<div class="topics">'+T.map(function(t,i){var p=pr(t.id);return '<button type="button" class="topic'+(p.s>=4?' done':'')+'" data-t="'+i+'"><span class="em">'+t.e+'</span><b>'+t.t+'</b><small>'+t.s+'</small><span class="bar4">'+[0,1,2,3].map(function(k){return '<i class="'+(k<p.s?'on':'')+'"></i>'}).join('')+'</span><span class="st">'+starsHtml(p.stars)+'</span></button>'}).join('')+'</div>'+
+   '<div class="topics">'+T.map(function(t,i){var p=pr(t.id);return '<button type="button" class="topic'+(isDone(p)?' done':'')+'" data-t="'+i+'"><span class="em">'+t.e+'</span><b>'+t.t+'</b><small>'+t.s+'</small><span class="bar4">'+[0,1,2,3].map(function(k){return '<i class="'+(k<p.s?'on':'')+'"></i>'}).join('')+'</span><span class="st">'+starsHtml(p.stars)+'</span></button>'}).join('')+'</div>'+
    (canSay?'':'<p class="hint">صدای انگلیسی روی این گوشی در دسترس نیست؛ بقیه‌ی بخش‌ها کار می‌کنن.</p>');
 }
 function topicHead(){
@@ -372,7 +362,7 @@ function stage(){
     '<div class="acts"><button type="button" class="main" id="cpMsg">📋 کپی پیام</button>'+(canSay?'<button type="button" id="sayMsg">🔊 گوش بده</button>':'')+'</div><p class="copied" id="copied" hidden></p>';
 }
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
-function startQuiz(){var t=T[st.t];st.q=0;st.score=0;st.picked=null;st.qs=t.q.map(function(q){var o=q[1].map(function(s,i){return {s:s,ok:i===q[2]}});return {q:q[0],o:shuffle(o)}})}
+function startQuiz(){var t=T[st.t];st.q=0;st.score=0;st.picked=null;st.qs=shuffle(t.q.slice()).slice(0,5).map(function(q){var o=q[1].map(function(s,i){return {s:s,ok:i===q[2]}});return {q:q[0],o:shuffle(o)}})}
 function isEn(s){return /^[A-Za-z0-9'"(\[]/.test(s)}
 function quiz(){
   if(!st.qs.length)startQuiz();
@@ -420,7 +410,7 @@ $('app').addEventListener('click',function(e){
 $('next').onclick=function(){
   if(st.v!=='topic')return;
   if(st.s===2&&st.q<st.qs.length){if(st.picked===null)return;st.q++;st.picked=null;
-    if(st.q>=st.qs.length){var p=pr(T[st.t].id),n=st.score,stars=n>=5?3:n>=4?2:n>=3?1:0;p.best=Math.max(p.best||0,n);p.stars=Math.max(p.stars||0,stars);mark(3)}
+    if(st.q>=st.qs.length){var p=pr(T[st.t].id),n=st.score,stars=n>=5?3:n>=4?2:n>=3?1:0;p.best=Math.max(p.best||0,n);p.stars=Math.max(p.stars||0,stars);p.qd=1;mark(3)}
     return draw()}
   if(st.s===3){mark(4);st.v='home';return draw()}
   mark(st.s+1);st.s++;if(st.s===2)st.qs=[];draw();
@@ -511,7 +501,7 @@ html[data-theme=dark] .jg-note{background:#182740;color:#b9c6d8;border-color:#26
     aiguide:{keys:['jg-tool-020-v1'],stage:function(){var d=J('jg-tool-020-v1'),n=(d.done||[]).length;
       return {step:n,total:9,done:n>=9,info:null}}},
     english:{keys:['jg-tool-022-v1'],stage:function(){var P=J('jg-tool-022-v1').P||{},n=0,st=0;
-      Object.keys(P).forEach(function(k){if(P[k].s>=4)n++;st+=P[k].stars||0});
+      Object.keys(P).forEach(function(k){if(P[k].s>=4&&(P[k].qd||P[k].best>0))n++;st+=P[k].stars||0});
       return {step:n,total:6,done:n>=6,info:{'ستاره':st}}}}
   };
   var c=CFG[SLUG], tg=window.Telegram&&Telegram.WebApp, init=tg&&tg.initData;

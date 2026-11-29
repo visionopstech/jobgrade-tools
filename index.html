@@ -27,6 +27,7 @@ body{background:var(--bg);color:var(--ink);font:15px/1.6 Est,Tahoma,"Segoe UI",s
 .card:active{transform:scale(.97)}
 .emo{font-size:46px;line-height:1;width:76px;height:76px;display:grid;place-items:center;background:var(--bg);border-radius:50%}
 .lbl{font-size:12px;color:var(--accent);font-weight:700}
+.lbl:empty{display:none}
 .ttl{font-weight:900;font-size:15px;line-height:1.45}
 .dsc{font-size:12.5px;color:var(--mute);line-height:1.6;flex:1}
 .go{margin-top:4px;width:100%;background:var(--accent);color:#fff;font-weight:700;border-radius:12px;padding:9px 0}
@@ -46,16 +47,16 @@ body{background:var(--bg);color:var(--ink);font:15px/1.6 Est,Tahoma,"Segoe UI",s
 <main class="grid" id="grid"></main>
 <p class="foot">هر هفته ابزار جدید اضافه می‌شه · <a href="https://t.me/jobgrademe" id="ch">کانال جاب‌گرید</a></p>
 <script>
-var TOOLS=[{"num": "001", "slug": "pricing", "title": "دستیار قیمت‌گذاری", "desc": "ساعت کار و هزینه‌هات رو بده، ۳ گزینه‌ی قیمت و متن پیشنهاد آماده بگیر.", "emoji": "💰", "label": "ابزار ۰۰۱"}, {"num": "019", "slug": "email", "title": "ایمیلی که جواب بگیره", "desc": "بگو برای کی و چی می‌خوای؛ AI سه نسخه ایمیل کوتاه و اثرگذار می‌نویسه.", "emoji": "✉️", "label": "ابزار ۰۱۹"}, {"num": "020", "slug": "aiguide", "title": "هوش مصنوعی برای مامان باباها", "desc": "آموزش قدم‌به‌قدم با نوشته‌ی درشت، برای پدر و مادرهایی که تازه شروع می‌کنن.", "emoji": "🌷", "label": "ابزار ۰۲۰"}, {"num": "022", "slug": "english", "title": "انگلیسی کاری", "desc": "۶ موقعیت واقعی کار: جمله با صدا، اشتباه‌های رایج، تمرین با ستاره و پیام آماده.", "emoji": "🗣️", "label": "ابزار ۰۲۲"}];
+var TOOLS=[{"num": "001", "slug": "pricing", "title": "دستیار قیمت‌گذاری", "desc": "ساعت کار و هزینه‌هات رو بده، ۳ گزینه‌ی قیمت و متن پیشنهاد آماده بگیر.", "emoji": "💰", "label": ""}, {"num": "019", "slug": "email", "title": "ایمیلی که جواب بگیره", "desc": "بگو برای کی و چی می‌خوای؛ AI سه نسخه ایمیل کوتاه و اثرگذار می‌نویسه.", "emoji": "✉️", "label": ""}, {"num": "020", "slug": "aiguide", "title": "هوش مصنوعی برای مامان باباها", "desc": "آموزش قدم‌به‌قدم با نوشته‌ی درشت، برای پدر و مادرهایی که تازه شروع می‌کنن.", "emoji": "🌷", "label": ""}, {"num": "022", "slug": "english", "title": "انگلیسی کاری", "desc": "۶ موقعیت واقعی کار: جمله با صدا، اشتباه‌های رایج، تمرین با ستاره و پیام آماده.", "emoji": "🗣️", "label": ""}];
 var tg=window.Telegram&&Telegram.WebApp, inTg=!!(tg&&tg.initData);
 try{sessionStorage.setItem('jg_cat','1')}catch(e){}
 var sp=inTg&&tg.initDataUnsafe.start_param, q=new URLSearchParams(location.search).get('tool');
 var jump=TOOLS.find(function(t){return t.slug===(sp||q)});
-if(jump){location.replace('tools/'+jump.slug+'.html?v=11290805')}
+if(jump){location.replace('tools/'+jump.slug+'.html?v=11291109')}
 else if(inTg){try{fetch('https://jobgrade-ai.ali-jaccobi.workers.dev/sync',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op:'open',tool:'catalog',initData:tg.initData})}).catch(function(){})}catch(e){}}
 var g=document.getElementById('grid');
 TOOLS.forEach(function(t){
-  var a=document.createElement('a'); a.className='card'; a.href='tools/'+t.slug+'.html?v=11290805';
+  var a=document.createElement('a'); a.className='card'; a.href='tools/'+t.slug+'.html?v=11291109';
   a.innerHTML='<span class="emo">'+t.emoji+'</span><span class="lbl">'+t.label+'</span><span class="ttl"></span><span class="dsc"></span><span class="go">باز کن</span>';
   a.querySelector('.ttl').textContent=t.title; a.querySelector('.dsc').textContent=t.desc;
   if(inTg)a.addEventListener('click',function(){try{tg.HapticFeedback.impactOccurred('light')}catch(e){}});

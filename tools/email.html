@@ -198,7 +198,8 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
     <div class="fields">
       <label class="fld">موضوع و زمینه<textarea id="ctx" placeholder="مثلاً آگهی طراح محصول رو دیدم. ۳ سال تجربه دارم و توی پروژه‌ی قبلی نرخ خرید اپ رو ۲۰٪ بالا بردم."></textarea></label>
       <label class="fld">یه عدد، نتیجه یا آشنای مشترک داری؟<input id="proof" placeholder="اختیاری، ولی شانس جواب رو خیلی بالا می‌بره"></label>
-      <label class="fld">اسم و سمت خودت<input id="me" placeholder="مثلاً سارا محمدی، طراح محصول"><small>یه بار ذخیره می‌شه.</small></label>
+      <label class="fld">اسم و سمت خودت (لازمه)<input id="me" placeholder="مثلاً سارا محمدی، طراح محصول"><small>آخر ایمیل زیرش امضا می‌شه. یه بار ذخیره می‌شه.</small></label>
+      <p class="note" id="needMe" hidden>اسم خودت رو بنویس که آخر ایمیل جای امضا خالی نمونه.</p>
     </div>
   </section>
 
@@ -259,10 +260,10 @@ function paint(){['rel','goal','tone','lang'].forEach(function(id){$(id).querySe
 function need(){
   if(st.step===1)return !!$('to').value.trim()&&!!st.rel;
   if(st.step===2)return !!st.goal&&!!$('ask').value.trim();
-  if(st.step===3)return $('ctx').value.trim().length>5;
+  if(st.step===3)return $('ctx').value.trim().length>5&&$('me').value.trim().length>1;
   return true;
 }
-function upd(){$('next').disabled=!need()}
+function upd(){$('next').disabled=!need();$('needMe').hidden=!(st.step===3&&$('ctx').value.trim().length>5&&$('me').value.trim().length<2)}
 function go(s){
   st.step=Math.max(1,Math.min(5,s));
   document.querySelectorAll('.screen').forEach(function(e){e.classList.toggle('on',+e.dataset.s===st.step)});
@@ -278,8 +279,23 @@ $('next').onclick=function(){
   copy(true);
 };
 
+// concrete writing rules for each choice, so tone and relationship really change the email
+var RELR={cold:'گیرنده فرستنده رو نمی‌شناسه: یک جمله‌ی خیلی کوتاه معرفی، و یک دلیل اعتماد (عدد، نتیجه یا آشنای مشترک). خودمونی نشو.',
+  met:'یک بار همدیگه رو دیدن: همون اول به اون دیدار اشاره کن (اگه جاش معلوم نیست [کجا/کِی] بذار). معرفی کامل لازم نیست.',
+  peer:'همکار یا آشناست: معرفی نکن، به کار یا آشنایی مشترک اشاره کن، لحن نزدیک‌تر و ساده‌تر.',
+  client:'مشتری یا کارفرماست: محترمانه و خدماتی؛ روی نفع اون و قدم بعدی تمرکز کن، نه روی خودت.',
+  boss:'مدیر یا بالادسته: محترمانه و دلیل‌محور، با عدد و نتیجه؛ بدون التماس و بدون طلبکاری.'};
+var TONER={fa:{formal:'رسمی: «جناب آقای/سرکار خانم» + نام خانوادگی، جمله‌های کامل، «خواهشمندم» و «سپاسگزارم» مجاز؛ بدون شکسته‌نویسی.',
+  warm:'صمیمی و محترمانه: فارسی روان و نیمه‌رسمی با شکسته‌نویسی ملایم («ممنون می‌شم»، «اگه وقت داشتید»)؛ گرم ولی بدون تعارف.',
+  short:'کوتاه و مستقیم: جمله‌های خیلی کوتاه، بدون «جناب» و بدون هیچ جمله‌ی اضافه؛ شکسته‌نویسی آزاد.'},
+  en:{formal:'Formal: "Dear Mr./Ms. + last name", full sentences, no contractions, "Kind regards".',
+  warm:'Warm and polite: "Hi + first name", contractions OK, friendly but no small talk, "Thanks".',
+  short:'Short and direct: "Hi + first name", very short sentences, no filler at all.'}};
+var GOALR={follow:'این ایمیل پیگیری ایمیل قبلیه: جمله‌ی اول بگه ایمیل قبلی کِی و درباره‌ی چی بود، بدون گله یا شرمندگی.',
+  raise:'درخواست از مدیره: اول نتیجه‌ها و عددهای کار، بعد درخواست؛ پیشنهاد یه گفت‌وگوی کوتاه بده، نه تصمیم فوری.'};
 function brief(){
-  return 'گیرنده: '+$('to').value.trim()+'\nرابطه با گیرنده: '+lab(REL,st.rel)+'\nهدف: '+lab(GOAL,st.goal)+'\nدرخواست مشخص: '+$('ask').value.trim()+'\nموضوع و زمینه: '+$('ctx').value.trim()+'\nعدد/نتیجه/آشنای مشترک: '+($('proof').value.trim()||'ندارد')+'\nفرستنده: '+($('me').value.trim()||'[اسم تو]')+'\nلحن: '+lab([['formal','رسمی'],['warm','صمیمی و محترمانه'],['short','خیلی کوتاه و مستقیم']],st.tone)+'\nزبان ایمیل: '+(st.lang==='en'?'English':'فارسی');
+  return 'گیرنده: '+$('to').value.trim()+'\nرابطه با گیرنده: '+lab(REL,st.rel)+'\nهدف: '+lab(GOAL,st.goal)+'\nدرخواست مشخص: '+$('ask').value.trim()+'\nموضوع و زمینه: '+$('ctx').value.trim()+'\nعدد/نتیجه/آشنای مشترک: '+($('proof').value.trim()||'ندارد')+'\nفرستنده: '+($('me').value.trim()||'[اسم تو]')+'\nلحن: '+lab([['formal','رسمی'],['warm','صمیمی و محترمانه'],['short','خیلی کوتاه و مستقیم']],st.tone)+'\nزبان ایمیل: '+(st.lang==='en'?'English':'فارسی')+
+    '\n\nقواعد این ایمیل (حتماً اجرا کن):\n- رابطه: '+(RELR[st.rel]||'')+'\n- لحن: '+((TONER[st.lang]||TONER.fa)[st.tone]||'')+(GOALR[st.goal]?'\n- هدف: '+GOALR[st.goal]:'')+'\n- اسم امضا دقیقاً: '+$('me').value.trim();
 }
 // offline fallback: a solid skeleton built from the answers, so the tool still helps without AI
 function local(){
@@ -413,7 +429,7 @@ html[data-theme=dark] .jg-note{background:#182740;color:#b9c6d8;border-color:#26
     aiguide:{keys:['jg-tool-020-v1'],stage:function(){var d=J('jg-tool-020-v1'),n=(d.done||[]).length;
       return {step:n,total:9,done:n>=9,info:null}}},
     english:{keys:['jg-tool-022-v1'],stage:function(){var P=J('jg-tool-022-v1').P||{},n=0,st=0;
-      Object.keys(P).forEach(function(k){if(P[k].s>=4)n++;st+=P[k].stars||0});
+      Object.keys(P).forEach(function(k){if(P[k].s>=4&&(P[k].qd||P[k].best>0))n++;st+=P[k].stars||0});
       return {step:n,total:6,done:n>=6,info:{'ستاره':st}}}}
   };
   var c=CFG[SLUG], tg=window.Telegram&&Telegram.WebApp, init=tg&&tg.initData;

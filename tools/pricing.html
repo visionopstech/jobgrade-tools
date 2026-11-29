@@ -58,7 +58,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
 .gauge{margin:14px auto 0;width:280px;max-width:100%;position:relative}
 .gauge svg{display:block;width:100%;height:auto}
 .gauge .v{position:absolute;bottom:2px;left:0;right:0;text-align:center}
-.gauge .v b{font-size:36px;font-weight:900;display:block;line-height:1.15}
+.gauge .v b{font-size:30px;font-weight:900;display:block;line-height:1.15}
 .gauge .v span{font-size:13px;color:var(--mute)}
 .legend{display:flex;justify-content:center;gap:16px;font-size:12px;color:var(--mute);margin-top:8px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:5px;vertical-align:-1px}
@@ -79,6 +79,11 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
 .prop h3{margin:0 0 6px;font-size:15px}
 .prop textarea{width:100%;min-height:230px;font:inherit;font-size:14.5px;line-height:1.9;color:#fff;background:rgba(0,0,0,.18);border:1px solid var(--ln);border-radius:12px;padding:12px;resize:vertical}
 .chk{display:flex;gap:8px;align-items:center;font-size:14px;min-height:40px}
+.say{display:block;margin:4px 0 0;font-size:13px;color:#ffd2a1;font-weight:700;min-height:1em}
+.stale{margin:10px 0 0;background:#fff3c4;color:#3b2f00;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.8}
+.stale b{display:block}
+.stale button{font:inherit;font-size:13px;font-weight:700;border:0;border-radius:18px;padding:7px 12px;margin:8px 0 0 6px;cursor:pointer;background:#14233b;color:#fff}
+.stale button.k{background:#e9dfb4;color:#3b2f00}
 .chk input{width:20px;height:20px;accent-color:var(--orange)}
 .copied{font-size:13.5px;color:var(--teal);text-align:center;margin-top:8px}
 .newp{font:inherit;font-size:13px;color:#fff;background:var(--glass2);border:1px solid var(--ln);border-radius:20px;padding:6px 14px;cursor:pointer}
@@ -147,7 +152,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
 </head>
 <body>
 <div class="app">
-  <div class="head"><span>جعبه ابزار جابگرید · ابزار ۰۰۱</span><b>قیمت‌گذاری در ۶ قدم</b></div>
+  <div class="head"><span>جعبه ابزار جابگرید</span><b>قیمت‌گذاری در ۶ قدم</b></div>
   <div class="prog" id="prog"></div>
 
   <!-- 1 what you sell -->
@@ -190,13 +195,13 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
     <div class="step">قدم ۴ از ۶</div>
     <div class="q">هر ساعت کارت حداقل چقدر می‌ارزه؟</div>
     <div class="sub">یعنی کمترین پولی که حاضری برای یک ساعت کار بگیری.</div>
-    <div class="bignum"><input id="rateK" inputmode="numeric"><span>هزار تومان برای هر ساعت</span></div>
+    <div class="bignum"><input id="rateK" inputmode="numeric" placeholder="مثلاً ۳۰۰٬۰۰۰"><span>تومان برای هر ساعت</span></div><small class="say" id="say-rateK"></small>
     <div class="why"><b>چرا این عدد مهمه؟</b><br>کف قیمتت از همین درمیاد: <b>ساعت‌های این کار × نرخ ساعتی + هزینه‌ها</b>. اگه زیر کف قیمت بدی، عملاً داری ضرر می‌کنی. این عدد ذخیره می‌شه و دفعه‌ی بعد آماده‌ست.</div>
     <p class="hint" id="rateSaved" hidden>از دفعه‌ی قبل ذخیره شده. اگه عوض شده، تغییرش بده.</p>
     <button type="button" class="link" id="helpRate">نمی‌دونم، کمکم کن حسابش کنم</button>
     <div class="helper" id="helper" hidden>
       <div class="fields">
-        <label class="fld">ماهی چقدر می‌خوای درآمد داشته باشی؟ (میلیون تومان)<input id="incomeM" inputmode="decimal" placeholder="مثلاً ۴۰"></label>
+        <label class="fld">ماهی چقدر می‌خوای درآمد داشته باشی؟ (تومان)<input id="incomeM" inputmode="numeric" placeholder="مثلاً ۴۰٬۰۰۰٬۰۰۰"></label>
         <label class="fld">ماهی چند ساعت کار می‌کنی؟<input id="hMonth" inputmode="numeric"></label>
         <label class="fld">چند درصد از این وقت، کار پولی برای مشتریه؟ <b id="billOut" style="color:#fff"></b><input type="range" id="bill" min="40" max="100" step="5"><small>بقیه‌اش صرف پیدا کردن مشتری، پیام‌ها و کارهای اداری می‌شه. برای بیشتر فریلنسرها ۶۰ تا ۷۵٪.</small></label>
       </div>
@@ -244,6 +249,8 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
     <div class="prop">
       <h3>متن پیشنهاد برای مشتری</h3>
       <label class="chk"><input type="checkbox" id="all3"> هر سه گزینه رو پیشنهاد بده</label>
+      <label class="chk"><input type="checkbox" id="vat"> مشتری شرکتیه، ۱۰٪ ارزش افزوده اضافه بشه</label>
+      <div class="stale" id="stale" hidden><b>⚠️ عددها عوض شدن ولی متن تو قدیمیه.</b>متنی که خودت یا AI عوض کردی هنوز عددهای قبلی رو داره.<br><button type="button" id="reBuild">متن رو با عددهای جدید بساز</button><button type="button" class="k" id="keepMine">متن خودم بمونه</button></div>
       <textarea id="prop" aria-label="متن پیشنهاد قیمت"></textarea>
       <p class="copied" id="copied" hidden></p>
       <button type="button" class="aibtn" id="aiPolish">✨ با AI حرفه‌ای‌ترش کن</button>
@@ -267,7 +274,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
       </div><small style="color:#7f93a8;font-size:12px">حاشیه‌ی سود هر گزینه، درصد بالای کف</small>
     </details>
     <button type="button" class="newbig" id="newBig">🔄 شروع یک قیمت‌گذاری جدید</button>
-    <p class="foot">این ابزار قیمت رو از زمان، نرخ و هزینه‌ی خودت می‌سازه. AI اختیاریه و بدون اون هم همه‌چیز کار می‌کنه. ورودی‌هات فقط روی همین دستگاه ذخیره می‌شن.</p>
+    <p class="foot">این ابزار قیمت رو از زمان، نرخ و هزینه‌ی خودت می‌سازه. AI اختیاریه و بدون اون هم همه‌چیز کار می‌کنه. ورودی‌هات روی همین گوشی ذخیره می‌شن. داخل تلگرام، برای این‌که پیشرفتت گم نشه، پیش جاب‌گرید هم نگه داشته می‌شه.</p>
   </section>
 </div>
 <div class="nav"><button type="button" class="back" id="back">قبلی</button><button type="button" class="next" id="next">بعدی ←</button></div>
@@ -295,12 +302,15 @@ var st={step:1,tier:1,kind:'',tasks:[],buf:20,q:{},lock:false,edited:false,tkind
 var N=6;
 
 function toEn(s){return String(s).replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)}).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)})}
-function pn(s){var v=parseFloat(toEn(s).replace(/[,،٬\s]/g,'').replace('٫','.'));return isFinite(v)?v:0}
+// 1/5, ۱/۵, ۱٫۵ and 1.5 all mean one and a half
+function pn(s){var v=parseFloat(toEn(s).replace(/[,،٬\s]/g,'').replace(/[\/٫]/,'.'));return isFinite(v)?v:0}
 function num(id){return pn($(id).value)}
 function fa(n){return Math.round(n).toLocaleString('fa-IR')}
 function faD(n){return (+n).toLocaleString('fa-IR',{maximumFractionDigits:1})}
 function toman(n){return fa(n)+' تومان'}
-function short(n){return n>=1e6?(Math.round(n/1e5)/10).toLocaleString('fa-IR')+' م':fa(n/1000)+' هزار'}
+function short(n){return fa(n)}
+function words(n){if(!(n>=1000))return '';var u=n>=1e9?[1e9,'میلیارد']:n>=1e6?[1e6,'میلیون']:[1e3,'هزار'];return 'یعنی '+(Math.round(n/u[0]*100)/100).toLocaleString('fa-IR')+' '+u[1]+' تومان'}
+var MONEY=['rateK','incomeM','cost','c1','c2','c3','mind'];
 function up(x){var s=x>=1e7?1e5:x>=1e6?5e4:1e4;return Math.ceil(x/s)*s}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function kindOf(k){for(var i=0;i<KINDS.length;i++)if(KINDS[i][0]===k)return KINDS[i];return null}
@@ -308,7 +318,8 @@ function kindOf(k){for(var i=0;i<KINDS.length;i++)if(KINDS[i][0]===k)return KIND
 // rate settings live apart from the project, so a new price never asks again
 var R={rateK:'',incomeM:'',hMonth:'160',bill:'70'};
 try{Object.assign(R,JSON.parse(localStorage.getItem(RKEY)||'{}'))}catch(e){}
-function saveR(){R.rateK=$('rateK').value;R.incomeM=$('incomeM').value;R.hMonth=$('hMonth').value;R.bill=$('bill').value;try{localStorage.setItem(RKEY,JSON.stringify(R))}catch(e){}}
+if(!R.v2){if(pn(R.rateK)>0&&pn(R.rateK)<20000)R.rateK=fa(pn(R.rateK)*1000);if(pn(R.incomeM)>0&&pn(R.incomeM)<100000)R.incomeM=fa(pn(R.incomeM)*1e6);R.v2=1}
+function saveR(){R.v2=1;R.rateK=$('rateK').value;R.incomeM=$('incomeM').value;R.hMonth=$('hMonth').value;R.bill=$('bill').value;try{localStorage.setItem(RKEY,JSON.stringify(R))}catch(e){}}
 var hadRate=pn(R.rateK)>0;
 
 function fill(d){
@@ -319,7 +330,7 @@ function fill(d){
 function save(){
   var d={};IDS.forEach(function(k){d[k]=$(k).value});
   d.kind=st.kind;d.tasks=st.tasks;d.buf=st.buf;d.q1=st.q.q1;d.q2=st.q.q2;d.q3=st.q.q3;d.edited=st.edited;d.tkind=st.tkind;
-  d.tier=st.tier;d.all3=$('all3').checked;d.step=st.step;
+  d.tier=st.tier;d.all3=$('all3').checked;d.vat=$('vat').checked;d.step=st.step;
   try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}
   saveR();
 }
@@ -354,16 +365,16 @@ $('addTask').onclick=function(){st.tasks.push({t:'',h:1});st.edited=true;drawTas
 $('bufSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.buf=+b.dataset.v;render()});
 
 // ---- step 4: rate
-function helperRate(){var inc=pn($('incomeM').value)*1e6,hm=pn($('hMonth').value),bill=+$('bill').value,sell=hm*bill/100;return sell>0&&inc>0?inc/sell:0}
+function helperRate(){var inc=pn($('incomeM').value),hm=pn($('hMonth').value),bill=+$('bill').value,sell=hm*bill/100;return sell>0&&inc>0?inc/sell:0}
 $('helpRate').onclick=function(){$('helper').hidden=!$('helper').hidden};
-$('useRate').onclick=function(){var r=helperRate();if(r>0){$('rateK').value=fa(Math.ceil(r/1000/10)*10);$('helper').hidden=true;render();upd()}};
+$('useRate').onclick=function(){var r=helperRate();if(r>0){$('rateK').value=fa(Math.ceil(r/10000)*10000);$('helper').hidden=true;render();upd()}};
 
 // ---- step 5: yes/no
 document.querySelectorAll('.yn .b').forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.q[g.dataset.q]=b.dataset.v;render()})});
 function mult(){return 1+(st.q.q1==='1'?0.15:0)+(st.q.q2==='1'?0.1:0)+(st.q.q3==='1'?0.1:0)}
 
 function calc(){
-  var raw=hRaw(),H=raw*(1+st.buf/100),cost=num('cost'),rate=pn($('rateK').value)*1000,floor=H*rate+cost,v=mult(),revs=num('revs'),days=num('days');
+  var raw=hRaw(),H=raw*(1+st.buf/100),cost=num('cost'),rate=pn($('rateK').value),floor=H*rate+cost,v=mult(),revs=num('revs'),days=num('days');
   var m=[num('mB'),num('mS'),num('mP')].map(function(x){return x/100});
   var T=[{name:'پایه',price:up(floor*(1+m[0])),revs:Math.max(1,revs-1),days:days,extra:'دامنه‌ی کار دقیقاً همونی که توافق شده'},
          {name:'استاندارد',price:up(floor*(1+m[1])*v),revs:revs,days:days,extra:'پیشنهاد اصلی تو'},
@@ -405,7 +416,8 @@ function market(c){
 function render(){
   var c=calc();
   $('billOut').textContent=fa(+$('bill').value)+'٪';
-  var hr=helperRate();$('rateCalc').textContent=hr>0?'نرخ ساعتی تو: حدود '+fa(Math.ceil(hr/1000/10)*10)+' هزار تومان':'';
+  var hr=helperRate();$('rateCalc').textContent=hr>0?'نرخ ساعتی تو: حدود '+toman(Math.ceil(hr/10000)*10000):'';
+  MONEY.forEach(function(k){var e=$('say-'+k);if(e)e.textContent=words(num(k))});
   document.querySelectorAll('#kinds button').forEach(function(b){b.classList.toggle('on',b.dataset.k===st.kind)});
   document.querySelectorAll('#bufSeg button').forEach(function(b){b.classList.toggle('on',+b.dataset.v===st.buf)});
   document.querySelectorAll('.yn .b').forEach(function(g){g.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',st.q[g.dataset.q]===b.dataset.v)})});
@@ -415,7 +427,7 @@ function render(){
     gauge(c);
     $('tabs').innerHTML=c.T.map(function(t,i){return '<button type="button" data-i="'+i+'" class="'+(i===st.tier?'on':'')+'">'+t.name+'<small>'+short(t.price)+'</small></button>'}).join('');
     var t=c.T[st.tier];
-    $('kv').innerHTML=[['قیمت این گزینه',toman(t.price)],['کف قیمت (زیرش ضرره)',toman(c.floor)],['ساعت‌ها با احتیاط',faD(Math.round(c.H*10)/10)+' ساعت'],['درآمد ساعتی با این قیمت',toman(t.eff)],['اصلاحات',fa(t.revs)+' بار'],['تحویل',fa(t.days)+' روز کاری']].map(function(r){return '<div><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join('');
+    $('kv').innerHTML=[['قیمت این گزینه',toman(t.price)]].concat(vatOn()?[['ارزش افزوده (۱۰٪)',toman(Math.round(t.price*0.1))],['جمع کل برای مشتری',toman(Math.round(t.price*1.1))]]:[]).concat([['کف قیمت (زیرش ضرره)',toman(c.floor)],['ساعت‌ها با احتیاط',faD(Math.round(c.H*10)/10)+' ساعت'],['درآمد ساعتی با این قیمت',toman(t.eff)],['اصلاحات',fa(t.revs)+' بار'],['تحویل',fa(t.days)+' روز کاری']]).map(function(r){return '<div><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join('');
     alertBox(c);market(c);proposal(c);
     $('calc').innerHTML=[['ساعت مرحله‌ها',faD(c.raw)],['حاشیه‌ی احتیاط','+'+fa(st.buf)+'٪ = '+faD(Math.round(c.H*10)/10)+' ساعت'],['نرخ ساعتی',toman(c.rate)],['کف قیمت',faD(Math.round(c.H*10)/10)+' × '+fa(c.rate)+' + '+fa(c.cost)],['ضریب ارزش','×'+c.v.toLocaleString('fa-IR')]].map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'}).join('');
   }
@@ -430,17 +442,23 @@ function alertBox(c){
   else{a.className='alert ok';a.textContent='قیمت ذهنیت سالمه و ساعتی '+toman(eP)+' برات درمیاره.'}
 }
 function proposal(c){
-  if(st.lock)return;
+  var x=buildProposal(c);
+  if(!st.lock){$('prop').value=x;st.sig=x;$('stale').hidden=true;return}
+  $('stale').hidden=(x===st.sig);
+}
+function vatOn(){return $('vat').checked}
+function withVat(p){return vatOn()?' (با ۱۰٪ ارزش افزوده: '+toman(Math.round(p*1.1))+')':''}
+function buildProposal(c){
   var s=$('service').value.trim()||'پروژه',cl=$('client').value.trim(),dv=$('deliv').value.trim(),pre=num('pre'),valid=num('valid');
-  function line(t){return '• '+t.name+': '+toman(t.price)+' · '+fa(t.revs)+' بار اصلاح · تحویل '+fa(t.days)+' روز کاری'+(t.name==='ویژه'?' · '+t.extra:'')}
+  function line(t){return '• '+t.name+': '+toman(t.price)+withVat(t.price)+' · '+fa(t.revs)+' بار اصلاح · تحویل '+fa(t.days)+' روز کاری'+(t.name==='ویژه'?' · '+t.extra:'')}
   var x='سلام'+(cl?' '+cl:'')+'،\nممنون از اعتمادتون. پیشنهاد قیمت '+s+' به این شرحه:\n\n';
   if(dv)x+='تحویلی: '+dv+'\n';
   var steps=st.tasks.filter(function(t){return t.t&&t.t.trim()}).map(function(t){return t.t.trim()});
   if(steps.length)x+='مراحل کار: '+steps.join('، ')+'\n';
   if($('all3').checked)x+='\n'+c.T.map(line).join('\n')+'\n';
-  else{var t=c.T[st.tier];x+='\nقیمت: '+toman(t.price)+'\nاصلاحات: تا '+fa(t.revs)+' بار، در محدوده‌ی همین کار\nزمان تحویل: '+fa(t.days)+' روز کاری بعد از دریافت پیش‌پرداخت و اطلاعات لازم\n'+(t.name==='ویژه'?t.extra+'\n':'')}
+  else{var t=c.T[st.tier];x+='\nقیمت: '+toman(t.price)+(vatOn()?'\nارزش افزوده (۱۰٪): '+toman(Math.round(t.price*0.1))+'\nجمع کل: '+toman(Math.round(t.price*1.1)):'')+'\nاصلاحات: تا '+fa(t.revs)+' بار، در محدوده‌ی همین کار\nزمان تحویل: '+fa(t.days)+' روز کاری بعد از دریافت پیش‌پرداخت و اطلاعات لازم\n'+(t.name==='ویژه'?t.extra+'\n':'')}
   x+='\nپرداخت: '+fa(pre)+' درصد پیش‌پرداخت و باقی هنگام تحویل.\nاصلاحات بیشتر یا تغییر در دامنه‌ی کار جداگانه قیمت‌گذاری می‌شه.\nاین قیمت تا '+fa(valid)+' روز معتبره.\n\nاگه سؤالی دارید خوشحال می‌شم صحبت کنیم.';
-  $('prop').value=x;
+  return x;
 }
 
 function need(){
@@ -466,14 +484,18 @@ function go6label(){var e=!['c1','c2','c3','mind'].some(function(k){return num(k
 
 document.addEventListener('click',function(e){
   var b=e.target.closest('[data-inc]');if(b){var id=b.dataset.inc,v=Math.max(0,num(id)+(+b.dataset.d));if(id==='pre')v=Math.min(100,v);$(id).value=faD(v);render();upd();return}
-  var t=e.target.closest('#tabs button');if(t){st.tier=+t.dataset.i;st.lock=false;$('aiUndo').hidden=true;render();return}
+  var t=e.target.closest('#tabs button');if(t){st.tier=+t.dataset.i;render();return}
 });
 document.addEventListener('input',function(e){var id=e.target&&e.target.id;if(id==='prop'){st.lock=true;return}if(e.target.closest&&e.target.closest('#tasks'))return;render();upd()});
-$('all3').addEventListener('change',function(){st.lock=false;$('aiUndo').hidden=true;render()});
-NUMS.concat(['rateK']).forEach(function(k){$(k).addEventListener('blur',function(){if($(k).value.trim())$(k).value=k==='rateK'?fa(num(k)):faD(num(k))})});
+$('all3').addEventListener('change',render);$('vat').addEventListener('change',render);
+$('reBuild').onclick=function(){st.lock=false;$('aiUndo').hidden=true;render()};
+$('keepMine').onclick=function(){st.sig=buildProposal(calc());render()};
+NUMS.concat(['rateK','incomeM']).forEach(function(k){$(k).addEventListener('blur',function(){if($(k).value.trim())$(k).value=MONEY.indexOf(k)>=0?fa(num(k)):faD(num(k))})});
+MONEY.forEach(function(k){if($('say-'+k))return;var e=document.createElement('small');e.className='say';e.id='say-'+k;$(k).insertAdjacentElement('afterend',e)});
 $('back').onclick=function(){go(st.step-1)};
 $('next').onclick=function(){
   if(st.step<7){if(need())go(st.step+1);return}
+  if(!$('stale').hidden){$('copied').textContent='اول بالای متن انتخاب کن: متن با عددهای جدید ساخته بشه یا متن خودت بمونه. الان عددهای متن با قیمت فرق دارن.';$('copied').hidden=false;$('stale').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){$('copied').hidden=true},4500);return}
   var t=$('prop'),done=false;
   function show(ok){$('copied').textContent=ok?'کپی شد ✓ حالا توی چت مشتری بچسبون.':'متن رو انتخاب کردم؛ با لمس طولانی کپی کن.';$('copied').hidden=false;setTimeout(function(){$('copied').hidden=true},3000)}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(function(){show(true)},function(){t.select();try{done=document.execCommand('copy')}catch(e){}show(done)})}
@@ -488,7 +510,7 @@ function newPrice(){
 function doNew(){
   var keep={};['revs','days','pre','valid','mB','mS','mP'].forEach(function(k){keep[k]=$(k).value});keep.buf=st.buf;
   fill(Object.assign({},BLANK,keep));hadRate=pn($('rateK').value)>0;st.tier=1;st.lock=false;
-  $('aiUndo').hidden=true;$('defOut').hidden=true;$('gaps').hidden=true;$('all3').checked=false;go(1);
+  $('aiUndo').hidden=true;$('defOut').hidden=true;$('gaps').hidden=true;$('all3').checked=false;$('stale').hidden=true;st.sig='';go(1);
 }
 $('newTop').onclick=newPrice;$('newBig').onclick=newPrice;
 
@@ -509,7 +531,8 @@ function ai(task,text,btn,label,done,msgEl){
 }
 $('aiBreak').onclick=function(){
   var s=$('service').value.trim(),d=$('deliv').value.trim();if(!s)return;
-  ai('breakdown','خدمت: '+s+'\nتحویلی: '+(d||'(نوشته نشده)'),this,'🤖 با AI مرحله‌ها و ساعت‌ها رو پیشنهاد بده',function(out){
+  var ck=checklist(s);
+  ai('breakdown','خدمت: '+s+'\nتحویلی: '+(d||'(نوشته نشده)')+(ck?'\nمرحله‌های رایج این نوع کار: '+ck:''),this,'🤖 با AI مرحله‌ها و ساعت‌ها رو پیشنهاد بده',function(out){
     var j=null;try{j=JSON.parse(out.slice(out.indexOf('{'),out.lastIndexOf('}')+1))}catch(e){}
     if(!j||!j.tasks||!j.tasks.length){$('gaps').hidden=false;$('gaps').textContent='جواب AI قابل استفاده نبود. مرحله‌های آماده رو خودت ویرایش کن.';return false}
     st.tasks=j.tasks.slice(0,8).map(function(t){return {t:String(t.t||t.title||''),h:Math.max(0.5,Math.round((+t.h||1)*2)/2)}});st.edited=true;st.tkind=st.kind;drawTasks();upd();save();
@@ -517,6 +540,24 @@ $('aiBreak').onclick=function(){
     $('gaps').innerHTML=g.length?'<b>⚠️ قبل از قیمت دادن، این‌ها رو با مشتری روشن کن:</b>'+g.map(function(x){return '• '+esc(x)}).join('<br>'):'';$('gaps').hidden=!g.length;
   },null);
 };
+// typical real steps per kind of work, so the AI doesn't skip one (e.g. lighting in photography)
+var CHECK=[
+ [/عکاس|عکس/,'هماهنگی و پیش‌تولید، انتخاب لوکیشن و وسایل، نور و چیدمان صحنه، عکاسی، انتخاب عکس‌ها، روتوش و اصلاح رنگ، اصلاحات، تحویل فایل‌ها'],
+ [/ویدیو|ویدئو|فیلم|تدوین|موشن|ریلز/,'هماهنگی و سناریو، فیلم‌برداری یا دریافت فایل‌ها، دیدن و انتخاب راش‌ها، تدوین، صدا و موسیقی، اصلاح رنگ، زیرنویس و گرافیک، اصلاحات، خروجی نهایی'],
+ [/لوگو|برند|هویت/,'بریف و تحقیق رقبا، ایده و اسکچ، اجرای دیجیتال، انتخاب رنگ و فونت، ارائه و جلسه، اصلاحات، فایل‌های نهایی و راهنمای برند'],
+ [/سایت|وب|فروشگاه اینترنتی/,'جلسه و نیازسنجی، ساختار صفحه‌ها، طراحی، پیاده‌سازی، محتوا، نسخه‌ی موبایل، تست، اصلاحات، راه‌اندازی و آموزش'],
+ [/اپ|اپلیکیشن|برنامه‌نویسی|نرم‌افزار/,'نیازسنجی، طراحی صفحه‌ها، برنامه‌نویسی، اتصال به سرور، تست و رفع باگ، اصلاحات، انتشار و پشتیبانی اولیه'],
+ [/پست|استوری|اینستاگرام|سوشال|ادمین/,'بریف و هماهنگی، تقویم محتوا، ایده و متن، طراحی، اصلاحات، خروجی برای هر سایز، زمان‌بندی انتشار'],
+ [/محتوا|متن|کپی|مقاله|سئو|نویسند/,'بریف و تحقیق، کلمات کلیدی، نوشتن، ویرایش، اصلاحات، هماهنگی و انتشار'],
+ [/ترجمه/,'خوندن متن و واژه‌نامه، ترجمه، ویرایش و بازخوانی، صفحه‌آرایی یا فرمت، اصلاحات'],
+ [/تدریس|آموزش|کلاس|دوره|کوچ/,'نیازسنجی شاگرد، آماده کردن جلسه‌ها و تمرین‌ها، تدریس، تصحیح و پیگیری، هماهنگی'],
+ [/مشاوره/,'آشنایی و جمع‌کردن اطلاعات، بررسی و تحلیل، جلسه‌ی مشاوره، گزارش یا جمع‌بندی، پیگیری'],
+ [/پادکست|صدا|گویندگی|دوبله/,'هماهنگی و متن، ضبط، تدوین صدا، میکس و حذف نویز، اصلاحات، خروجی نهایی'],
+ [/چاپ|بسته‌بندی|کاتالوگ|بروشور|کارت ویزیت/,'بریف، طراحی، اصلاحات، آماده‌سازی فایل چاپ، نمونه‌ی چاپی و هماهنگی با چاپخونه'],
+ [/معمار|داخلی|دکوراسیون|نقشه/,'بازدید و اندازه‌برداری، نیازسنجی، طرح اولیه، مدل سه‌بعدی و رندر، اصلاحات، نقشه‌های اجرایی، نظارت'],
+ [/میکاپ|آرایش|گریم|مو/,'مشاوره و انتخاب استایل، آماده‌سازی پوست یا مو، اجرا، رفت‌وآمد و آماده کردن وسایل، تمدید یا اصلاح'],
+];
+function checklist(txt){var k=kindOf(st.kind);for(var i=0;i<CHECK.length;i++)if(CHECK[i][0].test(txt+' '+(k?k[1]:'')))return CHECK[i][1];return k?k[2].map(function(r){return r[0]}).join('، '):''}
 var orig='';
 $('aiPolish').onclick=function(){
   var t=$('prop').value.trim();if(!t)return;
@@ -525,14 +566,20 @@ $('aiPolish').onclick=function(){
 $('aiUndo').onclick=function(){if(orig)$('prop').value=orig;$('aiUndo').hidden=true};
 $('aiDefend').onclick=function(){
   var c=calc();if(!(c.H>0&&c.rate>0))return;var t=c.T[st.tier];
-  var info='خدمت: '+($('service').value.trim()||'پروژه')+'\nتحویلی: '+($('deliv').value.trim()||'-')+'\nمراحل کار: '+st.tasks.map(function(x){return x.t}).join('، ')+'\nقیمت پیشنهادی: '+toman(t.price)+' (گزینه‌ی '+t.name+')\nکل زمان کار: '+faD(Math.round(c.H))+' ساعت\nاصلاحات: '+fa(t.revs)+' بار\nتحویل: '+fa(t.days)+' روز کاری\nگزینه‌های دیگه: '+c.T.map(function(x){return x.name+' '+toman(x.price)}).join('، ');
+  // give the AI the tool's own numbers, so every answer is concrete
+  var info='خدمت: '+($('service').value.trim()||'پروژه')+'\nتحویلی: '+($('deliv').value.trim()||'-')+
+   '\nمرحله‌ها و ساعت‌ها: '+st.tasks.filter(function(x){return x.t}).map(function(x){return x.t+' ('+faD(x.h)+' ساعت)'}).join('، ')+
+   '\nنرخ ساعتی: '+toman(c.rate)+' · کل ساعت با احتیاط: '+faD(Math.round(c.H*10)/10)+' · هزینه‌ی مستقیم: '+toman(c.cost)+' · کف قیمت (زیرش ضرره): '+toman(c.floor)+
+   '\nقیمتی که به مشتری داده شده: '+toman(t.price)+' (گزینه‌ی '+t.name+')'+(vatOn()?' + ۱۰٪ ارزش افزوده':'')+
+   '\nگزینه‌ها:\n'+c.T.map(function(x){return '- '+x.name+': '+toman(x.price)+'، '+fa(x.revs)+' بار اصلاح، تحویل '+fa(x.days)+' روز کاری'+(x.name==='ویژه'?'، '+x.extra:'')}).join('\n')+
+   '\nپیش‌پرداخت: '+fa(num('pre'))+'٪';
   ai('defend',info,this,'🛡 ۳ جواب آماده با AI',function(out){var o=$('defOut');o.textContent=out;o.hidden=false});
 };
 
 // ---- start
 $('rateK').value=R.rateK||'';$('incomeM').value=R.incomeM||'';$('hMonth').value=R.hMonth||'160';$('bill').value=R.bill||'70';
 var saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
-if(saved){fill(Object.assign({},BLANK,saved));st.tier=saved.tier==null?1:saved.tier;$('all3').checked=!!saved.all3;go(saved.step||1)}
+if(saved){fill(Object.assign({},BLANK,saved));st.tier=saved.tier==null?1:saved.tier;$('all3').checked=!!saved.all3;$('vat').checked=!!saved.vat;go(saved.step||1)}
 else{fill(BLANK);go(1)}
 })();
 </script>
@@ -617,7 +664,7 @@ html[data-theme=dark] .jg-note{background:#182740;color:#b9c6d8;border-color:#26
     aiguide:{keys:['jg-tool-020-v1'],stage:function(){var d=J('jg-tool-020-v1'),n=(d.done||[]).length;
       return {step:n,total:9,done:n>=9,info:null}}},
     english:{keys:['jg-tool-022-v1'],stage:function(){var P=J('jg-tool-022-v1').P||{},n=0,st=0;
-      Object.keys(P).forEach(function(k){if(P[k].s>=4)n++;st+=P[k].stars||0});
+      Object.keys(P).forEach(function(k){if(P[k].s>=4&&(P[k].qd||P[k].best>0))n++;st+=P[k].stars||0});
       return {step:n,total:6,done:n>=6,info:{'ستاره':st}}}}
   };
   var c=CFG[SLUG], tg=window.Telegram&&Telegram.WebApp, init=tg&&tg.initData;

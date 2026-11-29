@@ -271,7 +271,7 @@ html[data-theme=dark] .jg-note{background:#182740;color:#b9c6d8;border-color:#26
     aiguide:{keys:['jg-tool-020-v1'],stage:function(){var d=J('jg-tool-020-v1'),n=(d.done||[]).length;
       return {step:n,total:9,done:n>=9,info:null}}},
     english:{keys:['jg-tool-022-v1'],stage:function(){var P=J('jg-tool-022-v1').P||{},n=0,st=0;
-      Object.keys(P).forEach(function(k){if(P[k].s>=4)n++;st+=P[k].stars||0});
+      Object.keys(P).forEach(function(k){if(P[k].s>=4&&(P[k].qd||P[k].best>0))n++;st+=P[k].stars||0});
       return {step:n,total:6,done:n>=6,info:{'ستاره':st}}}}
   };
   var c=CFG[SLUG], tg=window.Telegram&&Telegram.WebApp, init=tg&&tg.initData;
