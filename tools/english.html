@@ -430,6 +430,10 @@ draw();
 .jg-gate a,.jg-gate button{display:block;width:100%;font:inherit;font-size:17px;font-weight:700;border-radius:16px;padding:14px 10px;margin:10px 0 0;cursor:pointer;text-decoration:none;border:0;min-height:54px}
 .jg-gate .go{background:#f77f00;color:#fff}
 .jg-gate .ok{background:transparent;color:#fff;border:1.5px solid #4a6382}
+.jg-gate .alt{margin:6px 0 0;color:#c9d6e6;font-size:14.5px;line-height:2}
+.jg-gate .alt[hidden]{display:none}
+.jg-gate .alt button{display:inline;width:auto;min-height:0;margin:0;padding:2px 6px;background:none;color:#3fc1cb;text-decoration:underline;font-size:14.5px;font-weight:700}
+.jg-gate .alt b{direction:ltr;unicode-bidi:isolate}
 .jg-gate .msg{min-height:1.8em;margin:12px 0 0;color:#ffd2a1;font-size:14.5px}
 .jg-gate .spin{width:40px;height:40px;margin:8px auto;border-radius:50%;border:4px solid rgba(255,255,255,.15);border-top-color:#3fc1cb;animation:jgsp 1s linear infinite}
 @keyframes jgsp{to{transform:rotate(360deg)}}
@@ -447,8 +451,15 @@ draw();
     return;
   }
   function wall(t){
-    box('<div class="em">🎁</div><h2>ابزار رایگانه، فقط عضو کانال شو</h2><p>همه‌ی ابزارهای جاب‌گرید برای اعضای کانال رایگانن. هر هفته هم یه ابزار تازه همون‌جا معرفی می‌شه.</p><button type="button" class="go" id="jgJoin">📢 عضویت در کانال جاب‌گرید</button><button type="button" class="ok" id="jgOk">✓ عضو شدم، بریم سراغ ابزار</button><div class="msg" id="jgMsg">'+(t||'')+'</div>');
-    document.getElementById('jgJoin').onclick=function(){joined=true;try{tg.openTelegramLink(CH)}catch(e){location.href=CH}};
+    box('<div class="em">🎁</div><h2>ابزار رایگانه، فقط عضو کانال شو</h2><p>همه‌ی ابزارهای جاب‌گرید برای اعضای کانال رایگانن. هر هفته هم یه ابزار تازه همون‌جا معرفی می‌شه.</p><a class="go" id="jgJoin" href="'+CH+'" target="_blank" rel="noopener">📢 عضویت در کانال جاب‌گرید</a><button type="button" class="ok" id="jgOk">✓ عضو شدم، بریم سراغ ابزار</button><div class="msg" id="jgMsg">'+(t||'')+'</div><div class="alt" id="jgAlt" hidden>کانال باز نشد؟ <button type="button" id="jgAlt2">از این‌جا باز کن</button><br>یا توی جست‌وجوی تلگرام بنویس <b>@jobgrademe</b></div>');
+    // Telegram opens t.me links itself with openTelegramLink; the plain link and the second button are fallbacks for clients where that does nothing
+    document.getElementById('jgJoin').onclick=function(e){
+      joined=true;
+      var can=tg.openTelegramLink&&(!tg.isVersionAtLeast||tg.isVersionAtLeast('6.1'));
+      if(can){e.preventDefault();try{tg.openTelegramLink(CH)}catch(x){location.href=CH}}
+      setTimeout(function(){var a=document.getElementById('jgAlt');if(a)a.hidden=false},1500);
+    };
+    document.getElementById('jgAlt2').onclick=function(){joined=true;try{tg.openLink(CH)}catch(x){location.href=CH}};
     document.getElementById('jgOk').onclick=function(){check(true,true)};
   }
   var joined=false, walled=false;
