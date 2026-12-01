@@ -486,7 +486,7 @@ else go(1);
 .jg-gate .go{background:#f77f00;color:#fff}
 .jg-gate .ok{background:transparent;color:#fff;border:1.5px solid #4a6382}
 .jg-gate .alt{margin:6px 0 0;color:#c9d6e6;font-size:14.5px;line-height:2}
-.jg-gate .alt[hidden]{display:none}
+.jg-gate .alt{opacity:.75}.jg-gate .alt.on{opacity:1}
 .jg-gate .alt button{display:inline;width:auto;min-height:0;margin:0;padding:2px 6px;background:none;color:#3fc1cb;text-decoration:underline;font-size:14.5px;font-weight:700}
 .jg-gate .alt b{direction:ltr;unicode-bidi:isolate}
 .jg-gate .msg{min-height:1.8em;margin:12px 0 0;color:#ffd2a1;font-size:14.5px}
@@ -506,15 +506,19 @@ else go(1);
     return;
   }
   function wall(t){
-    box('<div class="em">🎁</div><h2>ابزار رایگانه، فقط عضو کانال شو</h2><p>همه‌ی ابزارهای جاب‌گرید برای اعضای کانال رایگانن. هر هفته هم یه ابزار تازه همون‌جا معرفی می‌شه.</p><a class="go" id="jgJoin" href="'+CH+'" target="_blank" rel="noopener">📢 عضویت در کانال جاب‌گرید</a><button type="button" class="ok" id="jgOk">✓ عضو شدم، بریم سراغ ابزار</button><div class="msg" id="jgMsg">'+(t||'')+'</div><div class="alt" id="jgAlt" hidden>کانال باز نشد؟ <button type="button" id="jgAlt2">از این‌جا باز کن</button><br>یا توی جست‌وجوی تلگرام بنویس <b>@jobgrademe</b></div>');
+    box('<div class="em">🎁</div><h2>ابزار رایگانه، فقط عضو کانال شو</h2><p>همه‌ی ابزارهای جاب‌گرید برای اعضای کانال رایگانن. هر هفته هم یه ابزار تازه همون‌جا معرفی می‌شه.</p><a class="go" id="jgJoin" href="'+CH+'" target="_blank" rel="noopener">📢 عضویت در کانال جاب‌گرید</a><button type="button" class="ok" id="jgOk">✓ عضو شدم، بریم سراغ ابزار</button><div class="msg" id="jgMsg">'+(t||'')+'</div><div class="alt" id="jgAlt">کانال باز نشد؟ <button type="button" id="jgAlt2">از این‌جا باز کن</button><br>یا اسم کانال رو <button type="button" id="jgCopy">کپی کن</button> و توی جست‌وجوی تلگرام بزن: <b>@jobgrademe</b></div>');
     // Telegram opens t.me links itself with openTelegramLink; the plain link and the second button are fallbacks for clients where that does nothing
     document.getElementById('jgJoin').onclick=function(e){
       joined=true;
       var can=tg.openTelegramLink&&(!tg.isVersionAtLeast||tg.isVersionAtLeast('6.1'));
       if(can){e.preventDefault();try{tg.openTelegramLink(CH)}catch(x){location.href=CH}}
-      setTimeout(function(){var a=document.getElementById('jgAlt');if(a)a.hidden=false},1500);
+      setTimeout(function(){var a=document.getElementById('jgAlt');if(a)a.classList.add('on')},1200);
     };
-    document.getElementById('jgAlt2').onclick=function(){joined=true;try{tg.openLink(CH)}catch(x){location.href=CH}};
+    // second way: let the webview itself go to t.me; Telegram opens the channel from there
+    document.getElementById('jgAlt2').onclick=function(){joined=true;location.href=CH};
+    document.getElementById('jgCopy').onclick=function(){var b=this;function ok(){b.textContent='کپی شد ✓'}
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText('@jobgrademe').then(ok,function(){});
+      else{var t=document.createElement('textarea');t.value='@jobgrademe';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(x){}t.remove()}};
     document.getElementById('jgOk').onclick=function(){check(true,true)};
   }
   var joined=false, walled=false;
