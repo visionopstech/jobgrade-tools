@@ -506,6 +506,14 @@ else go(1);
     return;
   }
   function wall(t){
+    // opened from a post inside the channel: the channel is right behind the tool, so close the tool and let them tap Join there
+    var u=tg.initDataUnsafe||{};
+    if(u.chat_type==='channel'){
+      box('<div class="em">🎁</div><h2>ابزار رایگانه، فقط عضو کانال شو</h2><p>همین کانالی که ابزار رو ازش باز کردی، کانال جاب‌گریده. دکمه‌ی زیر ابزار رو می‌بنده؛ پایین کانال <b>«Join»</b> یا <b>«عضویت»</b> رو بزن و بعد دوباره ابزار رو باز کن.</p><button type="button" class="go" id="jgClose">📢 برو به کانال و عضو شو</button><button type="button" class="ok" id="jgOk">✓ عضو شدم، بریم سراغ ابزار</button><div class="msg" id="jgMsg">'+(t||'')+'</div>');
+      document.getElementById('jgClose').onclick=function(){try{tg.close()}catch(x){}};
+      document.getElementById('jgOk').onclick=function(){check(true,true)};
+      return;
+    }
     box('<div class="em">🎁</div><h2>ابزار رایگانه، فقط عضو کانال شو</h2><p>همه‌ی ابزارهای جاب‌گرید برای اعضای کانال رایگانن. هر هفته هم یه ابزار تازه همون‌جا معرفی می‌شه.</p><a class="go" id="jgJoin" href="'+CH+'" target="_blank" rel="noopener">📢 عضویت در کانال جاب‌گرید</a><button type="button" class="ok" id="jgOk">✓ عضو شدم، بریم سراغ ابزار</button><div class="msg" id="jgMsg">'+(t||'')+'</div><div class="alt" id="jgAlt">کانال باز نشد؟ <button type="button" id="jgAlt2">از این‌جا باز کن</button><br>یا اسم کانال رو <button type="button" id="jgCopy">کپی کن</button> و توی جست‌وجوی تلگرام بزن: <b>@jobgrademe</b></div>');
     // Telegram opens t.me links itself with openTelegramLink; the plain link and the second button are fallbacks for clients where that does nothing
     document.getElementById('jgJoin').onclick=function(e){
