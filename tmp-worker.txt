@@ -238,7 +238,7 @@ const CHANNEL = '@jobgrademe';
 async function gate(req, env, h) {
   let b; try { b = await req.json(); } catch { return json({ error: 'bad json' }, 400, h); }
   const u = await tgUser(String(b.initData || ''), env.BOT_TOKEN);
-  if (!u) return json({ member: false, auth: false }, 200, h);
+  if (!u) return json({ member: null, auth: false }, 200, h); // can't verify: let people in
   const tool = TOOLS_OK.test(String(b.tool || '')) ? String(b.tool) : 'catalog';
   const r = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/getChatMember?chat_id=${encodeURIComponent(CHANNEL)}&user_id=${u.id}`);
   const d = await r.json().catch(() => null);

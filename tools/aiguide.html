@@ -231,7 +231,7 @@ draw();
     .then(function(d){
       if(done)return;done=true;clearTimeout(t);busy=false;
       if(d.member===true){put(MK,String(Date.now()));close();walled=false;try{tg.HapticFeedback.notificationOccurred('success')}catch(e){}return}
-      if(d.member===null){if(!walled)close();else{var m=document.getElementById('jgMsg');if(m)m.textContent='الان نتونستم چک کنم؛ چند ثانیه‌ی دیگه دوباره بزن.'}return} // server or Telegram problem: never trap a member
+      if(d.member!==false){if(!walled)close();else{var m=document.getElementById('jgMsg');if(m)m.textContent='الان نتونستم چک کنم؛ چند ثانیه‌ی دیگه دوباره بزن.'}return} // server or Telegram problem: never trap a member
       walled=true;wall(after?'هنوز عضویتت دیده نمی‌شه. اول «عضویت در کانال» رو بزن و توی کانال دکمه‌ی Join رو بزن، بعد برگرد.':'');
     });
   }
