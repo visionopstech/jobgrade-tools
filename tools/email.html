@@ -340,7 +340,7 @@ function brief(){
     '\n\nقواعد این ایمیل (حتماً اجرا کن):\n- خط سلام: '+(en?'Greeting line (use the same form; write the name in English letters): ':'دقیقاً همین: ')+greet()+
     (v('toRole')?'\n- سمت گیرنده («'+v('toRole')+'») رو در جمله‌ی اول یا دوم به‌طور طبیعی بیار یا بهش ربط بده.':'')+
     '\n- رابطه: '+(RELR[st.rel]||'')+'\n- لحن: '+((TONER[st.lang]||TONER.fa)[st.tone]||'')+(GOALR[st.goal]?'\n- هدف: '+GOALR[st.goal]:'')+
-    '\n- امضا: '+(en?'"'+closing()+'" then the sender name'+(v('meRole')?' and role':'')+', in English letters (transliterate/translate Persian).':'«'+closing()+'» و در خط بعد دقیقاً: '+sign().replace('\n',' / '));
+    '\n- امضا: '+(en?'"'+closing()+'" then the sender name'+(v('meRole')?' and role':'')+', in English letters (transliterate/translate Persian).':'«'+closing()+'» و در خط بعد دقیقاً: '+v('me')+(v('meRole')?' و در خط بعدش: '+v('meRole'):''));
 }
 function sig(){return brief()}
 
@@ -392,7 +392,7 @@ function local(){
     {name:NAMES[2],subject:sub,body:g+'\n\n'+ctxT+' '+q+'\n\n'+c+'\n'+s}];
 }
 function clean(x){ // last pass on any version: tidy dots and spaces, fixed names
-  var b=String(x.body||'').replace(/\.{2,}/g,'.').replace(/([.!؟?])\s*\.(?!\.)/g,'$1').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n');
+  var b=String(x.body||'').replace(/^(.+?)\s*\/\s*(.+)$/m,function(m,a,c){return a.trim()===v('me')?a.trim()+'\n'+c.trim():m}).replace(/(ممنونم،|ممنون،|با احترام،|با سپاس،|Thanks,|Kind regards,|Best,)\s*\n\s*\n/g,'$1\n').replace(/\.{2,}/g,'.').replace(/([.!؟?])\s*\.(?!\.)/g,'$1').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n');
   return {name:x.name,subject:String(x.subject||'').replace(/\.{2,}/g,'.').replace(/[.]$/,''),body:b.trim(),why:x.why};
 }
 function askLeft(){
