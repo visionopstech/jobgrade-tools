@@ -597,6 +597,9 @@ else{fill(BLANK);go(1)}
 .jg-gate .alt{opacity:.75}.jg-gate .alt.on{opacity:1}
 .jg-gate .alt button{display:inline;width:auto;min-height:0;margin:0;padding:2px 6px;background:none;color:#3fc1cb;text-decoration:underline;font-size:14.5px;font-weight:700}
 .jg-gate .alt b{direction:ltr;unicode-bidi:isolate}
+.jg-gate ol.st{text-align:right;margin:0;padding:16px 38px 16px 16px;background:rgba(255,255,255,.06);border-radius:16px;font-size:16.5px;line-height:2.1}
+.jg-gate ol.st li{margin:4px 0}
+.jg-gate ol.st b{unicode-bidi:isolate}
 .jg-gate .msg{min-height:1.8em;margin:12px 0 0;color:#ffd2a1;font-size:14.5px}
 .jg-gate .spin{width:40px;height:40px;margin:8px auto;border-radius:50%;border:4px solid rgba(255,255,255,.15);border-top-color:#3fc1cb;animation:jgsp 1s linear infinite}
 @keyframes jgsp{to{transform:rotate(360deg)}}
@@ -614,28 +617,8 @@ else{fill(BLANK);go(1)}
     return;
   }
   function wall(t){
-    // opened from a post inside the channel: the channel is right behind the tool, so close the tool and let them tap Join there
-    var u=tg.initDataUnsafe||{};
-    if(u.chat_type==='channel'){
-      box('<div class="em">🎁</div><h2>ابزار رایگانه، فقط عضو کانال شو</h2><p>همین کانالی که ابزار رو ازش باز کردی، کانال جاب‌گریده. دکمه‌ی زیر ابزار رو می‌بنده؛ پایین کانال <b>«Join»</b> یا <b>«عضویت»</b> رو بزن و بعد دوباره ابزار رو باز کن.</p><button type="button" class="go" id="jgClose">📢 برو به کانال و عضو شو</button><button type="button" class="ok" id="jgOk">✓ عضو شدم، بریم سراغ ابزار</button><div class="msg" id="jgMsg">'+(t||'')+'</div>');
-      document.getElementById('jgClose').onclick=function(){try{tg.close()}catch(x){}};
-      document.getElementById('jgOk').onclick=function(){check(true,true)};
-      return;
-    }
-    box('<div class="em">🎁</div><h2>ابزار رایگانه، فقط عضو کانال شو</h2><p>همه‌ی ابزارهای جاب‌گرید برای اعضای کانال رایگانن. هر هفته هم یه ابزار تازه همون‌جا معرفی می‌شه.</p><a class="go" id="jgJoin" href="'+CH+'" target="_blank" rel="noopener">📢 عضویت در کانال جاب‌گرید</a><button type="button" class="ok" id="jgOk">✓ عضو شدم، بریم سراغ ابزار</button><div class="msg" id="jgMsg">'+(t||'')+'</div><div class="alt" id="jgAlt">کانال باز نشد؟ <button type="button" id="jgAlt2">از این‌جا باز کن</button><br>یا اسم کانال رو <button type="button" id="jgCopy">کپی کن</button> و توی جست‌وجوی تلگرام بزن: <b>@jobgrademe</b></div>');
-    // Telegram opens t.me links itself with openTelegramLink; the plain link and the second button are fallbacks for clients where that does nothing
-    document.getElementById('jgJoin').onclick=function(e){
-      joined=true;
-      var can=tg.openTelegramLink&&(!tg.isVersionAtLeast||tg.isVersionAtLeast('6.1'));
-      if(can){e.preventDefault();try{tg.openTelegramLink(CH)}catch(x){location.href=CH}}
-      setTimeout(function(){var a=document.getElementById('jgAlt');if(a)a.classList.add('on')},1200);
-    };
-    // second way: let the webview itself go to t.me; Telegram opens the channel from there
-    document.getElementById('jgAlt2').onclick=function(){joined=true;location.href=CH};
-    document.getElementById('jgCopy').onclick=function(){var b=this;function ok(){b.textContent='کپی شد ✓'}
-      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText('@jobgrademe').then(ok,function(){});
-      else{var t=document.createElement('textarea');t.value='@jobgrademe';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(x){}t.remove()}};
-    document.getElementById('jgOk').onclick=function(){check(true,true)};
+    // plain steps, no buttons: in-app buttons to the channel don't work on every phone (Ali, 1 Dec)
+    box('<div class="em">🎁</div><h2>ابزار رایگانه، فقط عضو کانال شو</h2><p>همه‌ی ابزارهای جاب‌گرید برای اعضای کانال رایگانن.</p><ol class="st"><li>این صفحه رو ببند.</li><li>برو توی کانال جاب‌گرید <b>@jobgrademe</b> و پایین کانال <b>«Join»</b> یا <b>«عضویت»</b> رو بزن.</li><li>دوباره روی لینک ابزار بزن. این بار ابزار باز می‌شه.</li></ol>');
   }
   var joined=false, walled=false;
   function check(after,loud){
@@ -648,7 +631,7 @@ else{fill(BLANK);go(1)}
       if(done)return;done=true;clearTimeout(t);busy=false;
       if(d.member===true){put(MK,String(Date.now()));close();walled=false;try{tg.HapticFeedback.notificationOccurred('success')}catch(e){}return}
       if(d.member!==false){if(!walled)close();else{var m=document.getElementById('jgMsg');if(m)m.textContent='الان نتونستم چک کنم؛ چند ثانیه‌ی دیگه دوباره بزن.'}return} // server or Telegram problem: never trap a member
-      walled=true;wall(after?'هنوز عضویتت دیده نمی‌شه. اول «عضویت در کانال» رو بزن و توی کانال دکمه‌ی Join رو بزن، بعد برگرد.':'');
+      walled=true;wall();
     });
   }
   var last=+(get(MK)||0);
@@ -656,7 +639,7 @@ else{fill(BLANK);go(1)}
   if(!last)box('<div class="spin"></div><p>یه لحظه…</p>');  // first visit: wait for the answer
   check(false,false);
   // coming back from the channel: check again by itself
-  function back(){if(walled&&joined)check(true,true)}
+  function back(){if(walled)check(true,false)}
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')back()});
   try{tg.onEvent('activated',back)}catch(e){}
 })();
