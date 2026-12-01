@@ -36,6 +36,8 @@ body{color:var(--ink);font:16px/1.6 Est,Tahoma,"Segoe UI",sans-serif;background:
 .fld input:focus{border-color:var(--teal);background:rgba(63,193,203,.08)}
 .fld input::placeholder{color:#6f8399}
 .fld small{font-size:12.5px;color:#7f93a8}
+#sal{margin-top:16px}
+.fld input[dir=ltr]{text-align:left}
 .stp{display:flex;align-items:center;justify-content:space-between;background:var(--glass);border:1px solid var(--ln);border-radius:16px;padding:10px 12px 10px 14px;margin-top:12px}
 .stp .l{font-size:15px}.stp .l small{display:block;color:#7f93a8;font-size:12.5px}
 .stp .c{display:flex;align-items:center;gap:6px}
@@ -174,7 +176,12 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
     <div class="step">قدم ۱ از ۴</div>
     <div class="q">ایمیل برای کیه؟</div>
     <div class="fields">
-      <label class="fld">اسم و سمتش<input id="to" placeholder="مثلاً خانم رضایی، مدیر منابع انسانی دیجی‌کالا"></label>
+    </div>
+    <div class="seg" id="sal"><button type="button" data-v="m">آقا</button><button type="button" data-v="f">خانم</button><button type="button" data-v="t">تیم یا شرکت</button></div>
+    <div class="fields">
+      <label class="fld"><span id="toLbl">اسمش</span><input id="to" placeholder="مثلاً رضایی"></label>
+      <label class="fld">سمتش (اختیاری)<input id="toRole" placeholder="مثلاً مدیر منابع انسانی دیجی‌کالا"></label>
+      <label class="fld">آدرس ایمیلش (اختیاری)<input id="addr" type="email" inputmode="email" dir="ltr" placeholder="name@company.com"><small>اگه بنویسی، آخر کار ایمیل با گیرنده‌ی پرشده توی جیمیل باز می‌شه.</small></label>
     </div>
     <div class="lbl">چقدر می‌شناسیش؟</div>
     <div class="kinds" id="rel" data-k="rel"></div>
@@ -198,7 +205,8 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
     <div class="fields">
       <label class="fld">موضوع و زمینه<textarea id="ctx" placeholder="مثلاً آگهی طراح محصول رو دیدم. ۳ سال تجربه دارم و توی پروژه‌ی قبلی نرخ خرید اپ رو ۲۰٪ بالا بردم."></textarea></label>
       <label class="fld">یه عدد، نتیجه یا آشنای مشترک داری؟<input id="proof" placeholder="اختیاری، ولی شانس جواب رو خیلی بالا می‌بره"></label>
-      <label class="fld">اسم و سمت خودت (لازمه)<input id="me" placeholder="مثلاً سارا محمدی، طراح محصول"><small>آخر ایمیل زیرش امضا می‌شه. یه بار ذخیره می‌شه.</small></label>
+      <label class="fld">اسم خودت (لازمه)<input id="me" placeholder="مثلاً سارا محمدی"><small>آخر ایمیل زیرش امضا می‌شه. یه بار ذخیره می‌شه.</small></label>
+      <label class="fld">سمت خودت (اختیاری)<input id="meRole" placeholder="مثلاً طراح محصول"></label>
       <p class="note" id="needMe" hidden>اسم خودت رو بنویس که آخر ایمیل جای امضا خالی نمونه.</p>
     </div>
   </section>
@@ -210,7 +218,8 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
     <div class="seg" id="tone"><button type="button" data-v="formal">رسمی</button><button type="button" data-v="warm">صمیمی و محترمانه</button><button type="button" data-v="short">کوتاه و مستقیم</button></div>
     <div class="lbl">به چه زبانی؟</div>
     <div class="seg" id="lang"><button type="button" data-v="fa">فارسی</button><button type="button" data-v="en">English</button></div>
-    <div class="tips"><b>چیزی که AI رعایت می‌کنه:</b><br>• موضوع مشخص و کوتاه، نه کلیک‌بیت<br>• جمله‌ی اول درباره‌ی اونه، نه درباره‌ی تو<br>• فقط یه درخواست که جواب دادن بهش آسونه<br>• زیر ۱۲۰ کلمه، بدون تعارف‌های کلیشه‌ای</div>
+    <p class="aimsg" id="leftMsg" hidden></p>
+    <div class="tips"><b>چیزی که AI رعایت می‌کنه:</b><br>• هر عدد، مبلغ، تاریخ و شرطی که نوشتی، دقیقاً همون‌طور میاد<br>• موضوع مشخص و کوتاه، نه کلیک‌بیت<br>• جمله‌ی اول درباره‌ی اونه، نه درباره‌ی تو<br>• فقط یه درخواست که جواب دادن بهش آسونه<br>• زیر ۱۲۰ کلمه، بدون تعارف‌های کلیشه‌ای</div>
   </section>
 
   <!-- 5 result -->
@@ -221,7 +230,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
       <p class="note" id="offNote" hidden></p>
       <div class="tabs" id="vers"></div>
       <div class="mail" id="mail"><div class="row"><span>موضوع:</span><b id="subj"></b></div><textarea id="body" aria-label="متن ایمیل"></textarea></div>
-      <div class="acts"><button type="button" class="main" id="copyAll">📋 کپی موضوع و متن</button><button type="button" id="copySubj">کپی فقط موضوع</button><a id="mailto" href="#">✉️ باز کن توی اپ ایمیل</a></div>
+      <div class="acts"><button type="button" class="main" id="copyAll">📋 کپی موضوع و متن</button><button type="button" id="copySubj">کپی فقط موضوع</button><button type="button" id="gmail">✉️ باز کن توی جیمیل</button></div>
       <p class="copied" id="copied" hidden></p>
       <div class="whyl" id="why" hidden></div>
       <button type="button" class="aibtn ghost" id="again">🔁 ۳ نسخه‌ی دیگه بنویس</button>
@@ -240,112 +249,285 @@ var $=function(id){return document.getElementById(id)};
 var KEY='jg-tool-019-v1',AI='https://jobgrade-ai.ali-jaccobi.workers.dev';
 var REL=[['cold','نمی‌شناسمش'],['met','یه بار دیدمش'],['peer','همکار یا آشنا'],['client','مشتری یا کارفرمام'],['boss','مدیر یا بالادستم']];
 var GOAL=[['job','درخواست کار یا همکاری'],['meet','گرفتن جلسه یا تماس'],['sell','پیشنهاد خدمت یا فروش'],['follow','پیگیری ایمیلی که جواب نداد'],['raise','درخواست از مدیر (حقوق، پروژه…)'],['intro','معرفی یا آشنایی'],['fix','حل یه مشکل یا عذرخواهی'],['other','یه چیز دیگه']];
-var IDS=['to','ask','ctx','proof','me'];
-var st={step:1,rel:'',goal:'',tone:'warm',lang:'fa',vers:[],cur:0,off:false};
-var N=4;
+var NAMES=['مستقیم','با دلیل','خیلی کوتاه'];
+var IDS=['to','toRole','addr','ask','ctx','proof','me','meRole'];
+var st={step:1,sal:'',rel:'',goal:'',tone:'warm',lang:'fa',vers:[],cur:0,off:false,cache:{}};
+var N=4, left=null;
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function lab(list,k){for(var i=0;i<list.length;i++)if(list[i][0]===k)return list[i][1];return ''}
 function fa(n){return Math.round(n).toLocaleString('fa-IR')}
+function v(id){return $(id).value.trim()}
 
-function save(){var d={};IDS.forEach(function(k){d[k]=$(k).value});['rel','goal','tone','lang','vers','cur','off','step'].forEach(function(k){d[k]=st[k]});try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+function save(){var d={};IDS.forEach(function(k){d[k]=$(k).value});['sal','rel','goal','tone','lang','vers','cur','off','step','cache'].forEach(function(k){d[k]=st[k]});try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
 function chips(id,list){$(id).innerHTML=list.map(function(x){return '<button type="button" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')}
 chips('rel',REL);chips('goal',GOAL);
 document.addEventListener('click',function(e){
-  var b=e.target.closest('#rel button,#goal button,#tone button,#lang button');
+  var b=e.target.closest('#sal button,#rel button,#goal button,#tone button,#lang button');
   if(b){st[b.parentNode.id]=b.dataset.v;paint();upd();save();return}
-  var v=e.target.closest('#vers button');if(v){st.cur=+v.dataset.i;show();save()}
+  var x=e.target.closest('#vers button');if(x){st.cur=+x.dataset.i;show();save()}
 });
 document.addEventListener('input',function(e){if(e.target.id==='body'||e.target.id==='subj')return;upd();save()});
-function paint(){['rel','goal','tone','lang'].forEach(function(id){$(id).querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.v===st[id])})})}
+function paint(){['sal','rel','goal','tone','lang'].forEach(function(id){$(id).querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.v===st[id])})});
+  $('toLbl').textContent=st.sal==='t'?'اسم تیم یا شرکت':'اسمش (فامیلی کافیه)';
+  $('to').placeholder=st.sal==='t'?'مثلاً تیم بازاریابی دیجی‌کالا':'مثلاً رضایی';}
 function need(){
-  if(st.step===1)return !!$('to').value.trim()&&!!st.rel;
-  if(st.step===2)return !!st.goal&&!!$('ask').value.trim();
-  if(st.step===3)return $('ctx').value.trim().length>5&&$('me').value.trim().length>1;
+  if(st.step===1)return !!st.sal&&!!v('to')&&!!st.rel;
+  if(st.step===2)return !!st.goal&&!!v('ask');
+  if(st.step===3)return v('ctx').length>5&&v('me').length>1;
   return true;
 }
-function upd(){$('next').disabled=!need();$('needMe').hidden=!(st.step===3&&$('ctx').value.trim().length>5&&$('me').value.trim().length<2)}
+function upd(){$('next').disabled=!need();$('needMe').hidden=!(st.step===3&&v('ctx').length>5&&v('me').length<2)}
 function go(s){
   st.step=Math.max(1,Math.min(5,s));
   document.querySelectorAll('.screen').forEach(function(e){e.classList.toggle('on',+e.dataset.s===st.step)});
   $('prog').innerHTML=Array.apply(null,Array(N)).map(function(_,i){return '<i class="'+(i<Math.min(st.step,N)?'on':'')+'"></i>'}).join('');
   $('back').textContent=st.step===5?'ویرایش':'قبلی';$('back').disabled=st.step===1;
   $('next').textContent=st.step===4?'✍️ ایمیلم رو بنویس':st.step===5?'📋 کپی ایمیل':'بعدی ←';
+  if(st.step===4)askLeft();
   window.scrollTo(0,0);paint();upd();save();
 }
 $('back').onclick=function(){go(st.step===5?4:st.step-1)};
 $('next').onclick=function(){
   if(st.step<4){if(need())go(st.step+1);return}
-  if(st.step===4){go(5);write();return}
+  if(st.step===4){go(5);write(false);return}
   copy(true);
 };
 
+// ---- names, greeting and signature are built here, so they are always right
+var LAT=/^[\x00-\x7F’]*$/;
+function bare(n){return n.replace(/^(جناب|سرکار)\s+/,'').replace(/^(آقای|آقا|خانم)\s+/,'').replace(/^(Mr\.?|Ms\.?|Mrs\.?|Miss|Dear)\s+/i,'').trim()}
+function team(n){return /^(تیم|شرکت|گروه|واحد|دفتر|بخش|team)(\s|$)/i.test(n)||/(^|\s)team$/i.test(n)}
+function greet(){
+  var n=bare(v('to')),en=st.lang==='en',t=st.tone;
+  if(en){
+    if(!LAT.test(n))n='[name]';
+    if(st.sal==='t')return (t==='formal'?'Dear ':'Hi ')+(team(n)?n:n+' team')+',';
+    var tt=st.sal==='f'?'Ms. ':'Mr. ';
+    return t==='formal'?'Dear '+tt+n+',':'Hi '+tt+n+',';
+  }
+  if(st.sal==='t'){var tn=team(n)?n:'تیم '+n;return t==='formal'?'با سلام خدمت '+tn+'،':'سلام '+tn+'،'}
+  var h=st.sal==='f'?'خانم ':'آقای ';
+  if(t==='formal')return 'سلام '+(st.sal==='f'?'سرکار خانم ':'جناب آقای ')+n+'،';
+  return 'سلام '+h+n+'،';
+}
+function sign(){
+  var me=v('me')||'[اسم تو]',r=v('meRole'),en=st.lang==='en';
+  if(en){if(!LAT.test(me))me='[Your name]';if(r&&!LAT.test(r))r='[Your role]'}
+  return me+(r?'\n'+r:'');
+}
+function closing(){
+  if(st.lang==='en')return st.tone==='formal'?'Kind regards,':'Thanks,';
+  return st.tone==='formal'?'با احترام،':st.tone==='short'?'ممنون،':'ممنونم،';
+}
+
 // concrete writing rules for each choice, so tone and relationship really change the email
-var RELR={cold:'گیرنده فرستنده رو نمی‌شناسه: یک جمله‌ی خیلی کوتاه معرفی، و یک دلیل اعتماد (عدد، نتیجه یا آشنای مشترک). خودمونی نشو.',
+var RELR={cold:'گیرنده فرستنده رو نمی‌شناسه: همون جمله‌ی اول بعد از سلام، یک معرفی خیلی کوتاه (اسم و کار)، و یک دلیل اعتماد (عدد، نتیجه یا آشنای مشترک) اگه داده شده. خودمونی نشو.',
   met:'یک بار همدیگه رو دیدن: همون اول به اون دیدار اشاره کن (اگه جاش معلوم نیست [کجا/کِی] بذار). معرفی کامل لازم نیست.',
   peer:'همکار یا آشناست: معرفی نکن، به کار یا آشنایی مشترک اشاره کن، لحن نزدیک‌تر و ساده‌تر.',
   client:'مشتری یا کارفرماست: محترمانه و خدماتی؛ روی نفع اون و قدم بعدی تمرکز کن، نه روی خودت.',
   boss:'مدیر یا بالادسته: محترمانه و دلیل‌محور، با عدد و نتیجه؛ بدون التماس و بدون طلبکاری.'};
-var TONER={fa:{formal:'رسمی: «جناب آقای/سرکار خانم» + نام خانوادگی، جمله‌های کامل، «خواهشمندم» و «سپاسگزارم» مجاز؛ بدون شکسته‌نویسی.',
-  warm:'صمیمی و محترمانه: فارسی روان و نیمه‌رسمی با شکسته‌نویسی ملایم («ممنون می‌شم»، «اگه وقت داشتید»)؛ گرم ولی بدون تعارف.',
-  short:'کوتاه و مستقیم: جمله‌های خیلی کوتاه، بدون «جناب» و بدون هیچ جمله‌ی اضافه؛ شکسته‌نویسی آزاد.'},
-  en:{formal:'Formal: "Dear Mr./Ms. + last name", full sentences, no contractions, "Kind regards".',
-  warm:'Warm and polite: "Hi + first name", contractions OK, friendly but no small talk, "Thanks".',
-  short:'Short and direct: "Hi + first name", very short sentences, no filler at all.'}};
+var TONER={fa:{formal:'رسمی و کتابی از اول تا آخر: همه‌ی فعل‌ها کامل و نوشتاری (می‌توانیم، می‌شود، بفرستم)، بدون هیچ شکسته‌نویسی (نه «می‌شه»، نه «اگه»، نه «براتون»).',
+  warm:'صمیمی و محترمانه از اول تا آخر: همه‌ی فعل‌ها شکسته و محاوره‌ای با «شما» (می‌تونیم، می‌شه، بفرستم، اگه، براتون). هیچ فعل کتابی نیاد (نه «می‌توانیم»، نه «ترتیب دهیم»، نه «می‌باشد»، نه «نمایید»).',
+  short:'کوتاه و مستقیم از اول تا آخر: جمله‌های خیلی کوتاه و محاوره‌ای (می‌تونیم، می‌شه، اگه)، بدون هیچ جمله‌ی اضافه و بدون هیچ فعل کتابی.'},
+  en:{formal:'Formal: full sentences, no contractions.',
+  warm:'Warm and polite: contractions OK, friendly but no small talk.',
+  short:'Short and direct: very short sentences, no filler at all.'}};
 var GOALR={follow:'این ایمیل پیگیری ایمیل قبلیه: جمله‌ی اول بگه ایمیل قبلی کِی و درباره‌ی چی بود، بدون گله یا شرمندگی.',
   raise:'درخواست از مدیره: اول نتیجه‌ها و عددهای کار، بعد درخواست؛ پیشنهاد یه گفت‌وگوی کوتاه بده، نه تصمیم فوری.'};
 function brief(){
-  return 'گیرنده: '+$('to').value.trim()+'\nرابطه با گیرنده: '+lab(REL,st.rel)+'\nهدف: '+lab(GOAL,st.goal)+'\nدرخواست مشخص: '+$('ask').value.trim()+'\nموضوع و زمینه: '+$('ctx').value.trim()+'\nعدد/نتیجه/آشنای مشترک: '+($('proof').value.trim()||'ندارد')+'\nفرستنده: '+($('me').value.trim()||'[اسم تو]')+'\nلحن: '+lab([['formal','رسمی'],['warm','صمیمی و محترمانه'],['short','خیلی کوتاه و مستقیم']],st.tone)+'\nزبان ایمیل: '+(st.lang==='en'?'English':'فارسی')+
-    '\n\nقواعد این ایمیل (حتماً اجرا کن):\n- رابطه: '+(RELR[st.rel]||'')+'\n- لحن: '+((TONER[st.lang]||TONER.fa)[st.tone]||'')+(GOALR[st.goal]?'\n- هدف: '+GOALR[st.goal]:'')+'\n- اسم امضا دقیقاً: '+$('me').value.trim();
+  var en=st.lang==='en';
+  return 'گیرنده: '+bare(v('to'))+(st.sal==='t'?' (تیم یا شرکت)':st.sal==='f'?' (خانم)':' (آقا)')+'\nسمت گیرنده: '+(v('toRole')||'نامشخص')+'\nرابطه با گیرنده: '+lab(REL,st.rel)+'\nهدف: '+lab(GOAL,st.goal)+'\nدرخواست مشخص: '+v('ask')+'\nموضوع و زمینه: '+v('ctx')+'\nعدد/نتیجه/آشنای مشترک: '+(v('proof')||'ندارد')+'\nفرستنده: '+v('me')+(v('meRole')?'، '+v('meRole'):'')+'\nلحن: '+lab([['formal','رسمی'],['warm','صمیمی و محترمانه'],['short','خیلی کوتاه و مستقیم']],st.tone)+'\nزبان ایمیل: '+(en?'English':'فارسی')+
+    '\n\nقواعد این ایمیل (حتماً اجرا کن):\n- خط سلام: '+(en?'Greeting line (use the same form; write the name in English letters): ':'دقیقاً همین: ')+greet()+
+    (v('toRole')?'\n- سمت گیرنده («'+v('toRole')+'») رو در جمله‌ی اول یا دوم به‌طور طبیعی بیار یا بهش ربط بده.':'')+
+    '\n- رابطه: '+(RELR[st.rel]||'')+'\n- لحن: '+((TONER[st.lang]||TONER.fa)[st.tone]||'')+(GOALR[st.goal]?'\n- هدف: '+GOALR[st.goal]:'')+
+    '\n- امضا: '+(en?'"'+closing()+'" then the sender name'+(v('meRole')?' and role':'')+', in English letters (transliterate/translate Persian).':'«'+closing()+'» و در خط بعد دقیقاً: '+sign().replace('\n',' / '));
 }
-// offline fallback: a solid skeleton built from the answers, so the tool still helps without AI
-function local(){
-  var to=$('to').value.trim(),name=to.split(/[،,]/)[0],ask=$('ask').value.trim(),ctx=$('ctx').value.trim(),proof=$('proof').value.trim(),me=$('me').value.trim()||'[اسم تو]';
-  if(st.lang==='en'){
-    return [{name:'Direct',subject:'Quick question: '+ask.slice(0,40),body:'Hi '+name+',\n\n'+ctx+(proof?'\n\n'+proof+'.':'')+'\n\nWould you be open to '+ask+'? A simple yes or no works.\n\nThanks,\n'+me,why:['One clear ask, easy to answer']}];
+function sig(){return brief()}
+
+// ---- offline fallback: 3 real versions built from the answers, so the tool still helps without AI
+function tidy(t){
+  return String(t||'').replace(/\r/g,'').replace(/[ \t]+/g,' ').replace(/ *\n */g,'\n')
+    .replace(/(^|\s)می (?=\S)/g,'$1می‌').replace(/(\S) (ها|های|هایی|تر|ترین)(?=[\s.،؟!]|$)/g,'$1‌$2')
+    .replace(/\s+([.،؟!:])/g,'$1').replace(/\?/g,'؟').replace(/,(?!\d)/g,'،')
+    .replace(/\.{2,}/g,'.').replace(/([.!؟])[.!؟]+/g,'$1').trim();
+}
+function tidyEn(t){return String(t||'').replace(/[ \t]+/g,' ').replace(/\s+([.,?!])/g,'$1').replace(/\.{2,}/g,'.').replace(/([.!?])[.!?]+/g,'$1').trim()}
+function sentences(t){ // split into sentences and end each with a stop
+  return tidy(t).replace(/([.!؟])\s+/g,'$1\n').split(/\n+/).map(function(x){x=x.trim();if(!x)return '';return /[.!؟]$/.test(x)?x:x+'.'}).filter(Boolean);
+}
+var V3=['کنه','بکنه','بده','بشه','بذاره','بگذاره','بزنه','بگیره','بفرسته','ببینه','بخونه','بیاد','بگه','بره','باشه','بندازه','بپذیره','بخره','بسپاره','بنویسه','بمونه','بده','بپرسه','بگرده','بشناسه','بخواد','بیاره','بفرستن','ندازه'];
+function askFa(formal){
+  var a=tidy(v('ask')).replace(/[.؟!]+$/,'').replace(/^(که|اینکه)\s+/,''),w=a.split(' '),last=w[w.length-1]||'';
+  var v3=V3.indexOf(last)>=0, v2=/^(ب|ن|می‌)\S+ید$/.test(last)||/^(کنید|بدید|بدهید|باشید)$/.test(last);
+  if(v3||v2){
+    if(v3)w[w.length-1]=last==='بیاد'?'بیاید':last==='بشه'?'بشه':last.replace(/ه$/,'')+'ید';
+    var p=w.join(' ');
+    if(formal)return 'در صورت امکان، '+p.replace(/بذار/g,'بگذار').replace(/بدید$/,'بدهید').replace(/بگید$/,'بگویید').replace(/بشه$/,'شود').replace(/بخونید$/,'بخوانید').replace(/بمونید$/,'بمانید')+'.';
+    return 'ممکنه '+p+'؟';
   }
-  return [{name:'مستقیم',subject:ask.length<45?ask:lab(GOAL,st.goal),body:'سلام '+name+'،\n\n'+ctx+(proof?'\n'+proof+'.':'')+'\n\nامکانش هست '+ask+'؟ یه جواب کوتاه بله یا نه هم کافیه.\n\nممنونم،\n'+me,why:['فقط یه درخواست روشن داره','جواب دادنش کمتر از یه دقیقه وقت می‌گیره']}];
+  return formal?'آیا امکان دارد '+a+' داشته باشیم؟':'می‌شه '+a+' داشته باشیم؟';
 }
-function write(){
+var SUBJ={fa:{job:['درخواست همکاری','درخواست همکاری'],meet:['درخواست یه گفت‌وگوی کوتاه','درخواست یک گفت‌وگوی کوتاه'],sell:['پیشنهاد همکاری','پیشنهاد همکاری'],follow:['پیگیری ایمیل قبلی','پیگیری ایمیل قبلی'],raise:['درخواست یه گفت‌وگوی کوتاه','درخواست یک گفت‌وگوی کوتاه'],intro:['آشنایی و معرفی','آشنایی و معرفی'],fix:['درباره‌ی حل مشکل','درباره‌ی حل مشکل'],other:['یه درخواست کوتاه','یک درخواست کوتاه']},
+  en:{job:'Collaboration request',meet:'Request for a short call',sell:'A collaboration idea',follow:'Following up on my last email',raise:'Request for a short conversation',intro:'A quick introduction',fix:'About resolving the issue',other:'A quick request'}};
+function local(){
+  var en=st.lang==='en',f=st.tone==='formal',g=greet(),c=closing(),s=sign();
+  if(en){
+    var ctx=LAT.test(v('ctx'))?tidyEn(v('ctx')):'[1–2 sentences of context, in English]';
+    var ask=LAT.test(v('ask'))?tidyEn(v('ask')).replace(/[.?!]+$/,''):'[your request, in English]';
+    var proof=v('proof')?(LAT.test(v('proof'))?tidyEn(v('proof')):'[your result or number, in English]'):'';
+    var q=f?'Would it be possible to arrange '+ask+'?':'Would you be open to '+ask+'?';
+    var sub=SUBJ.en[st.goal]||SUBJ.en.other;
+    if(!/[.!?]$/.test(ctx))ctx+='.';if(proof&&!/[.!?]$/.test(proof))proof+='.';
+    return [
+      {name:NAMES[0],subject:sub,body:g+'\n\n'+q+'\n\n'+ctx+'\n\n'+c+'\n'+s},
+      {name:NAMES[1],subject:sub,body:g+'\n\n'+(proof?proof+' ':'')+ctx+'\n\n'+q+(f?' A short reply would be greatly appreciated.':' A quick yes or no is fine.')+'\n\n'+c+'\n'+s},
+      {name:NAMES[2],subject:sub,body:g+'\n\n'+ctx+' '+q+'\n\n'+c+'\n'+s}];
+  }
+  var S=sentences(v('ctx').replace(/^\s*(سلام|با سلام|درود|وقت(تون)? بخیر|وقتتون بخیر)[،,.!\s]*/,'').replace(/^\s*(وقت(تون)? بخیر|وقتتون بخیر)[،,.!\s]*/,'')),P=v('proof')?sentences(v('proof')).join(' '):'',ctxT=S.join(' '),q=askFa(f);
+  var sub=(SUBJ.fa[st.goal]||SUBJ.fa.other)[f?1:0];
+  var tail=f?'پاسخ کوتاه شما هم کافی است.':'یه جواب کوتاه هم کافیه.';
+  return [
+    {name:NAMES[0],subject:sub,body:g+'\n\n'+q+'\n\n'+ctxT+(P?' '+P:'')+'\n\n'+c+'\n'+s},
+    {name:NAMES[1],subject:sub,body:g+'\n\n'+(P?P+' ':'')+ctxT+'\n\n'+q+' '+tail+'\n\n'+c+'\n'+s},
+    {name:NAMES[2],subject:sub,body:g+'\n\n'+ctxT+' '+q+'\n\n'+c+'\n'+s}];
+}
+function clean(x){ // last pass on any version: tidy dots and spaces, fixed names
+  var b=String(x.body||'').replace(/\.{2,}/g,'.').replace(/([.!؟?])\s*\.(?!\.)/g,'$1').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n');
+  return {name:x.name,subject:String(x.subject||'').replace(/\.{2,}/g,'.').replace(/[.]$/,''),body:b.trim(),why:x.why};
+}
+function askLeft(){
+  var tg=window.Telegram&&Telegram.WebApp,u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;
+  fetch(AI+'/left',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid:u&&u.id?'tg'+u.id:''})})
+  .then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.left!=null){left=d.left;showLeft()}}).catch(function(){});
+}
+function showLeft(){
+  if(left==null)return;
+  var t=left>0?'امروز '+fa(left)+' بار دیگه می‌تونی با AI ایمیل بنویسی.':'سهم امروزت از AI تموم شده؛ ابزار یه نسخه‌ی ساده از روی جواب‌هات می‌سازه.';
+  $('leftMsg').textContent=t;$('leftMsg').hidden=false;
+  $('again').textContent=left>0?'🔁 ۳ نسخه‌ی دیگه بنویس ('+fa(left)+' بار دیگه برای امروز)':'🔁 ۳ نسخه‌ی دیگه بنویس';
+}
+function write(fresh){
+  var key=sig();
+  if(!fresh&&st.cache[key]){st.vers=st.cache[key];st.off=false;st.cur=0;msg('این همون ایمیلیه که قبلاً با همین جواب‌ها ساخته شده بود؛ از سهمیه‌ات کم نشد.');show();save();return}
   var tg=window.Telegram&&Telegram.WebApp,u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;
   $('waitBox').hidden=false;$('resBox').hidden=true;$('next').disabled=true;$('again').disabled=true;
   fetch(AI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:'email',text:brief(),uid:u&&u.id?'tg'+u.id:''})})
   .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d}})})
   .then(function(x){
     var j=null;if(x.ok&&x.d.text){try{var t=x.d.text;j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1))}catch(e){}}
-    if(j&&j.versions&&j.versions.length){st.vers=j.versions.slice(0,3);st.off=false;msg('AI امروز '+fa(x.d.left)+' بار دیگه برات کار می‌کنه.')}
-    else{st.vers=local();st.off=x.d&&x.d.message||'AI الان جواب نداد، برای همین یه نسخه‌ی ساده از روی جواب‌هات ساختم. چند دقیقه‌ی دیگه «۳ نسخه‌ی دیگه» رو بزن.';msg('')}
+    if(x.d&&x.d.left!=null){left=x.d.left;showLeft()}
+    if(j&&j.versions&&j.versions.length){
+      st.vers=j.versions.slice(0,3).map(function(y,i){y.name=NAMES[i]||y.name;return clean(y)});st.off=false;
+      var ks=Object.keys(st.cache);if(ks.length>=4)delete st.cache[ks[0]];st.cache[key]=st.vers;
+      msg('');
+    }
+    else{st.vers=local().map(clean);st.off=x.d&&x.d.message||'AI الان جواب نداد، برای همین ۳ نسخه‌ی ساده از روی جواب‌هات ساختم. چند دقیقه‌ی دیگه «۳ نسخه‌ی دیگه» رو بزن.';msg('')}
   })
-  .catch(function(){st.vers=local();st.off='به AI وصل نشد، برای همین یه نسخه‌ی ساده از روی جواب‌هات ساختم. وقتی اینترنت وصل شد، «۳ نسخه‌ی دیگه» رو بزن.';msg('')})
-  .then(function(){st.cur=0;$('waitBox').hidden=true;$('resBox').hidden=false;$('next').disabled=false;$('again').disabled=false;show();save()});
+  .catch(function(){st.vers=local().map(clean);st.off='به AI وصل نشد، برای همین ۳ نسخه‌ی ساده از روی جواب‌هات ساختم. وقتی اینترنت وصل شد، «۳ نسخه‌ی دیگه» رو بزن.';msg('')})
+  .then(function(){
+    if(st.off&&st.lang==='en'&&st.vers.some(function(y){return /\[/.test(y.body)}))st.off+=' جاهایی که توی [ ] هست رو به انگلیسی پر کن.';
+    st.cur=0;$('waitBox').hidden=true;$('resBox').hidden=false;$('next').disabled=false;$('again').disabled=false;show();save()});
 }
 function grow(){var b=$('body');b.style.height='auto';b.style.height=(b.scrollHeight+4)+'px'}
 function msg(t){$('aiMsg').textContent=t;$('aiMsg').hidden=!t}
 function show(){
-  if(!st.vers.length)return;var v=st.vers[st.cur]||st.vers[0];
+  if(!st.vers.length)return;var x=st.vers[st.cur]||st.vers[0];
   $('offNote').hidden=!st.off;$('offNote').textContent=st.off||'';
   $('vers').hidden=st.vers.length<2;
-  $('vers').innerHTML=st.vers.map(function(x,i){return '<button type="button" data-i="'+i+'" class="'+(i===st.cur?'on':'')+'">نسخه‌ی '+fa(i+1)+'<small>'+esc(x.name||'')+'</small></button>'}).join('');
-  $('subj').textContent=v.subject||'';$('body').value=v.body||'';grow();
+  $('vers').innerHTML=st.vers.map(function(y,i){return '<button type="button" data-i="'+i+'" class="'+(i===st.cur?'on':'')+'">نسخه‌ی '+fa(i+1)+'<small>'+esc(NAMES[i]||y.name||'')+'</small></button>'}).join('');
+  $('subj').textContent=x.subject||'';$('body').value=x.body||'';grow();
   $('mail').classList.toggle('ltr',st.lang==='en');
-  var WHY=[['درخواست همون اول و روشن گفته شده','جواب دادنش فقط یه بله یا یه زمان می‌خواد'],['اول چیزی گفته که به درد گیرنده می‌خوره','درخواست بعد از ارزش میاد، پس کمتر حس فروش می‌ده'],['کوتاهه و توی گوشی یه‌نفس خونده می‌شه','جواب دادنش کمتر از یه دقیقه وقت می‌گیره']];
-  var w=(v.why||[]).filter(Boolean);if(!w.length&&!st.off)w=WHY[st.cur]||[];$('why').hidden=!w.length;$('why').innerHTML='<b>چرا این ایمیل جواب می‌گیره؟</b>'+w.map(function(s){return '• '+esc(s)}).join('<br>');
-  $('mailto').href='mailto:?subject='+encodeURIComponent(v.subject||'')+'&body='+encodeURIComponent($('body').value);
+  // the "why" box only for AI versions, always in Persian like the rest of the page
+  var w=st.off?[]:(x.why||[]).filter(function(s){return s&&/[؀-ۿ]/.test(s)});
+  $('why').hidden=!w.length;$('why').innerHTML='<b>چرا این ایمیل جواب می‌گیره؟</b>'+w.map(function(s){return '• '+esc(s)}).join('<br>');
+  $('gmail').textContent=v('addr')?'✉️ باز کن توی جیمیل (برای '+v('addr')+')':'✉️ باز کن توی جیمیل';
 }
-$('body').addEventListener('input',function(){grow();var v=st.vers[st.cur];if(v){v.body=this.value;$('mailto').href='mailto:?subject='+encodeURIComponent(v.subject||'')+'&body='+encodeURIComponent(v.body);save()}});
+$('body').addEventListener('input',function(){grow();var x=st.vers[st.cur];if(x){x.body=this.value;save()}});
 function copy(all){
-  var v=st.vers[st.cur];if(!v)return;var t=all?(v.subject+'\n\n'+$('body').value):v.subject;
+  var x=st.vers[st.cur];if(!x)return;var t=all?(x.subject+'\n\n'+$('body').value):x.subject;
   function done(ok){$('copied').textContent=ok?'کپی شد ✓':'کپی نشد؛ متن رو با لمس طولانی انتخاب کن.';$('copied').hidden=false;setTimeout(function(){$('copied').hidden=true},2500)}
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){done(true)},function(){done(false)});
   else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();done(ok)}
 }
 $('copyAll').onclick=function(){copy(true)};$('copySubj').onclick=function(){copy(false)};
-$('again').onclick=write;
-function newMail(){var me=$('me').value;IDS.forEach(function(k){$(k).value=''});$('me').value=me;st.rel='';st.goal='';st.vers=[];st.off=false;msg('');go(1)}
+// Telegram can't open mailto: links, so open Gmail's compose page with everything filled in
+$('gmail').onclick=function(){
+  var x=st.vers[st.cur];if(!x)return;
+  var u='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(v('addr'))+'&su='+encodeURIComponent(x.subject||'')+'&body='+encodeURIComponent($('body').value);
+  var tg=window.Telegram&&Telegram.WebApp;
+  if(tg&&tg.initData&&tg.openLink)tg.openLink(u);else window.open(u,'_blank');
+};
+$('again').onclick=function(){write(true)};
+function newMail(){var me=$('me').value,mr=$('meRole').value;IDS.forEach(function(k){$(k).value=''});$('me').value=me;$('meRole').value=mr;st.sal='';st.rel='';st.goal='';st.vers=[];st.off=false;msg('');go(1)}
 $('newTop').onclick=newMail;$('newBig').onclick=newMail;
 
 var d=null;try{d=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
-if(d){IDS.forEach(function(k){$(k).value=d[k]||''});['rel','goal','tone','lang','vers','cur','off'].forEach(function(k){if(d[k]!=null)st[k]=d[k]});go(d.step===5&&st.vers.length?5:Math.min(d.step||1,4));if(st.step===5){$('waitBox').hidden=true;show()}}
+if(d){
+  IDS.forEach(function(k){$(k).value=d[k]||''});
+  // older saves kept "name, role" in one box
+  if(!d.meRole&&/[،,]/.test(d.me||'')){var p=d.me.split(/[،,]/);$('me').value=p[0].trim();$('meRole').value=p.slice(1).join('،').trim()}
+  if(!d.toRole&&/[،,]/.test(d.to||'')){var q=d.to.split(/[،,]/);$('to').value=q[0].trim();$('toRole').value=q.slice(1).join('،').trim()}
+  if(!d.sal&&d.to){var o=d.to.trim();d.sal=/^(خانم|سرکار)/.test(o)?'f':/^(آقا|جناب)/.test(o)?'m':team(o)?'t':'';$('to').value=bare($('to').value)}
+  ['sal','rel','goal','tone','lang','vers','cur','off','cache'].forEach(function(k){if(d[k]!=null)st[k]=d[k]});
+  if(!st.cache||typeof st.cache!=='object')st.cache={};
+  go(d.step===5&&st.vers.length?5:Math.min(d.step||1,4));if(st.step===5){$('waitBox').hidden=true;show()}
+}
 else go(1);
+})();
+</script>
+<!-- Jobgrade gate: tools are free for members of the Jobgrade channel, and work only inside Telegram -->
+<style>
+.jg-gate{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;background:#0b1424;color:#fff;display:flex;align-items:center;justify-content:center;padding:24px;direction:rtl;font:16px/1.8 Est,Vazirmatn,Tahoma,sans-serif;overflow:auto}
+.jg-gate .bx{max-width:420px;width:100%;text-align:center}
+.jg-gate .em{font-size:64px;line-height:1.2}
+.jg-gate h2{font-size:24px;font-weight:900;margin:10px 0 6px;line-height:1.5}
+.jg-gate p{margin:0 0 18px;color:#c9d6e6;font-size:15.5px}
+.jg-gate a,.jg-gate button{display:block;width:100%;font:inherit;font-size:17px;font-weight:700;border-radius:16px;padding:14px 10px;margin:10px 0 0;cursor:pointer;text-decoration:none;border:0;min-height:54px}
+.jg-gate .go{background:#f77f00;color:#fff}
+.jg-gate .ok{background:transparent;color:#fff;border:1.5px solid #4a6382}
+.jg-gate .msg{min-height:1.8em;margin:12px 0 0;color:#ffd2a1;font-size:14.5px}
+.jg-gate .spin{width:40px;height:40px;margin:8px auto;border-radius:50%;border:4px solid rgba(255,255,255,.15);border-top-color:#3fc1cb;animation:jgsp 1s linear infinite}
+@keyframes jgsp{to{transform:rotate(360deg)}}
+</style>
+<script>
+(function(){
+  var SLUG='email',BOT='JobgradeBot',API='https://jobgrade-ai.ali-jaccobi.workers.dev/gate',CH='https://t.me/jobgrademe',DAY=864e5,MK='jg-mem';
+  var tg=window.Telegram&&Telegram.WebApp, init=tg&&tg.initData, el=null, busy=false;
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function box(html){if(!el){el=document.createElement('div');el.className='jg-gate';document.body.appendChild(el)}el.innerHTML='<div class="bx">'+html+'</div>';document.documentElement.style.overflow='hidden'}
+  function close(){if(el){el.remove();el=null}document.documentElement.style.overflow=''}
+  if(!init){ // outside Telegram: send people to the bot
+    box('<div class="em">📲</div><h2>این ابزار فقط داخل تلگرام کار می‌کنه</h2><p>ابزارهای جاب‌گرید رایگانن و توی ربات تلگرام جاب‌گرید باز می‌شن.</p><a class="go" href="https://t.me/'+BOT+'?startapp='+SLUG+'">باز کردن توی تلگرام</a>');
+    return;
+  }
+  function wall(t){
+    box('<div class="em">🎁</div><h2>ابزار رایگانه، فقط عضو کانال شو</h2><p>همه‌ی ابزارهای جاب‌گرید برای اعضای کانال رایگانن. هر هفته هم یه ابزار تازه همون‌جا معرفی می‌شه.</p><button type="button" class="go" id="jgJoin">📢 عضویت در کانال جاب‌گرید</button><button type="button" class="ok" id="jgOk">✓ عضو شدم، بریم سراغ ابزار</button><div class="msg" id="jgMsg">'+(t||'')+'</div>');
+    document.getElementById('jgJoin').onclick=function(){joined=true;try{tg.openTelegramLink(CH)}catch(e){location.href=CH}};
+    document.getElementById('jgOk').onclick=function(){check(true,true)};
+  }
+  var joined=false, walled=false;
+  function check(after,loud){
+    if(busy)return;busy=true;
+    if(loud){var m=document.getElementById('jgMsg');if(m)m.textContent='یه لحظه، دارم چک می‌کنم…'}
+    var done=false,t=setTimeout(function(){if(!done){done=true;busy=false;if(!walled)close();else{var m=document.getElementById('jgMsg');if(m)m.textContent='اتصال کنده؛ چند ثانیه‌ی دیگه دوباره بزن.'}}},6000);
+    fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:init,tool:SLUG,after:!!after})})
+    .then(function(r){return r.json()}).catch(function(){return {member:null}})
+    .then(function(d){
+      if(done)return;done=true;clearTimeout(t);busy=false;
+      if(d.member===true){put(MK,String(Date.now()));close();walled=false;try{tg.HapticFeedback.notificationOccurred('success')}catch(e){}return}
+      if(d.member===null){if(!walled)close();else{var m=document.getElementById('jgMsg');if(m)m.textContent='الان نتونستم چک کنم؛ چند ثانیه‌ی دیگه دوباره بزن.'}return} // server or Telegram problem: never trap a member
+      walled=true;wall(after?'هنوز عضویتت دیده نمی‌شه. اول «عضویت در کانال» رو بزن و توی کانال دکمه‌ی Join رو بزن، بعد برگرد.':'');
+    });
+  }
+  var last=+(get(MK)||0);
+  if(Date.now()-last<DAY)return;            // checked today: nothing to show
+  if(!last)box('<div class="spin"></div><p>یه لحظه…</p>');  // first visit: wait for the answer
+  check(false,false);
+  // coming back from the channel: check again by itself
+  function back(){if(walled&&joined)check(true,true)}
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')back()});
+  try{tg.onEvent('activated',back)}catch(e){}
 })();
 </script>
 <!-- Jobgrade Mini App bar: back to catalog + add to home screen -->
