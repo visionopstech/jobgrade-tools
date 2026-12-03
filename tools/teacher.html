@@ -109,7 +109,9 @@ body{color:var(--ink);font:16px/1.6 Est,Tahoma,"Segoe UI",sans-serif;background:
 <body>
 <style>
 .kid{padding:10px 12px}
-.nav .back{white-space:nowrap;font-size:15px;flex:none;padding:16px 18px}
+.nav .back{white-space:nowrap;font-size:15px;flex:none;padding:14px 16px}
+.nav .next{white-space:nowrap;font-size:15px;padding:14px 12px}
+@media(max-width:360px){.nav{padding:10px 12px calc(12px + env(safe-area-inset-bottom))}.nav button{font-size:14px}}
 .kid .x{width:34px;height:34px;border-radius:50%;border:0;background:transparent;color:#7f93a8;font-size:18px;cursor:pointer;flex:none}
 .sec{margin:22px 0 0}
 .sec .t{font-size:15px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
@@ -164,12 +166,14 @@ details.more[open]{padding-bottom:14px}
       <details class="own" id="obsOwnD"><summary>یا خودت بنویس</summary><textarea id="obsOwn" placeholder="دقیقاً چی دیدی؟ مثل یه دوربین بنویس"></textarea><div id="obsWarn"></div></details></div>
     <div class="sec" id="strSec"><div class="t"><span id="strT">یه نقطه‌ی قوتش</span><small id="strS">پیام با این شروع می‌شه</small></div><div class="opts" id="str"></div>
       <details class="own"><summary>یا خودت بنویس</summary><input id="strOwn" placeholder="مثلاً نقاشی‌هاش خیلی قشنگه"></details></div>
+    <div id="why" class="foot" style="margin-top:16px;color:#ffb37a"></div>
   </section>
 
   <section class="screen" data-s="out">
     <div class="step">پیام آماده‌ست</div>
     <div class="q" id="oTitle"></div>
     <div class="msg"><textarea id="msg"></textarea></div>
+    <div class="alert" id="undoBox" style="display:none">انتخاب‌ها عوض شد و پیام از نو ساخته شد. متنی که قبلاً دستی ویرایش کرده بودی کنار گذاشته شد. <button class="small" type="button" id="undo">برگردوندن متن ویرایش‌شده‌ی قبلی</button></div>
     <div class="btns"><button class="c" type="button" id="cp">کپی پیام</button><button class="w" type="button" id="share">فرستادن…</button></div>
     <div class="copied" id="cpMsg"></div>
     <details class="more"><summary>کارهای پیشنهادی برای خونه رو عوض کن</summary><div class="tips" id="tips"></div><div class="foot" id="tipsNote"></div></details>
@@ -267,7 +271,7 @@ var PRAISE_TIPS=['به خود {kid} هم بگید که معلمش ازش تعر�
 
 var LABELS=[
  [/تنبل/,'تنبل',['تکلیف‌ها رو این هفته ۲ بار نیمه‌کاره آورده','برای شروع کار به تشویق بیشتری نیاز داره']],
- [/شلوغ|شیطون/,'شلوغ',['وسط درس چند بار از جاش بلند می‌شه','موقع توضیح من با بغل‌دستیش حرف می‌زنه']],
+ [/شلوغ(?!ی)|شیطون(?!ی)/,'شلوغ',['وسط درس چند بار از جاش بلند می‌شه','موقع توضیح من با بغل‌دستیش حرف می‌زنه']],
  [/بی\s?‌?ادب|بی\s?‌?تربیت/,'بی‌ادب',['وقتی ناراحت می‌شه، با صدای بلند جواب می‌ده','گاهی وسط حرف بقیه حرف می‌زنه']],
  [/حواس\s?‌?پرت|بی\s?‌?دقت|گیج/,'حواس‌پرت',['وسط کار چند بار تمرکزش قطع می‌شه','کلمه‌ها یا عددها رو موقع نوشتن جا می‌ندازه']],
  [/ضعیف/,'ضعیف',['هنوز ... رو بدون کمک انجام نمی‌ده','توی ... به تمرین بیشتری نیاز داره']],
@@ -289,8 +293,10 @@ var D={};
 function blank(){return {kind:'grow',topic:'',obs:[],obsOwn:'',str:'',strOwn:'',when:'',tips:null,msg:'',edited:false}}
 function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){st.greet=d.greet||st.greet;st.tone=d.tone||st.tone;st.kids=d.kids||[];['sign','open','close'].forEach(function(k){$(k).value=d[k]||''});return true}}catch(e){}return false}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({greet:st.greet,tone:st.tone,kids:st.kids,sign:$('sign').value,open:$('open').value,close:$('close').value}))}catch(e){}}
-function first(n){return clean(n).split(' ')[0]}
+var CMP1=/^(محمد|امیر|علی|ابو|سید|سیده|فاطمه|زهرا|مریم|امیر|میر)$/,CMP2=/^(رضا|حسین|حسن|علی|مهدی|جواد|امین|صادق|طاها|طه|هادی|باقر|کاظم|سجاد|عرفان|پارسا|محمد|سادات|زهرا|حسام|عباس|ابوالفضل|یاسین|سینا|محمود)$/;
+function first(n){var w=clean(n).split(' ');if(w.length>2&&CMP1.test(w[0])&&CMP2.test(w[1]))return w[0]+' '+w[1];if(w.length===2&&CMP1.test(w[0])&&CMP2.test(w[1]))return w[0]+' '+w[1];return w[0]}
 function kidName(){return st.kids[st.cur]?first(st.kids[st.cur].name):''}
+function sig(){return JSON.stringify([D.kind,D.topic,D.obs,clean(D.obsOwn),D.str,clean(D.strOwn),D.tips,st.tone,st.greet])}
 function keep(){if(st.cur>=0&&st.kids[st.cur]){st.kids[st.cur].d=D;save()}}
 
 function seg(id,obj,key,cb){[].forEach.call($(id).children,function(x){x.className=obj[key]===x.dataset.v?'on':'';x.onclick=function(){obj[key]=x.dataset.v;seg(id,obj,key,cb);cb&&cb()}})}
@@ -300,20 +306,20 @@ function opts(box,list,isOn,onTap){var b=$(box);b.innerHTML='';list.forEach(func
 function show(s,noHist){if(!noHist&&st.step&&st.step!==s)st.hist.push(st.step);st.step=s;[].forEach.call(document.querySelectorAll('.screen'),function(x){x.classList.toggle('on',x.dataset.s===s)});window.scrollTo(0,0);nav()}
 function nav(){var s=st.step,b=$('back'),n=$('next');b.style.display='';n.style.display='';n.disabled=false;b.textContent='قبلی';
  if(s==='list'){b.style.display='none';n.style.display='none';document.querySelector('.nav').style.display='none'}else document.querySelector('.nav').style.display='';
- if(s==='note'){b.textContent='لیست دانش‌آموزها';n.textContent='بنویس پیام رو';n.disabled=!noteOk()}
+ if(s==='note'){b.textContent='لیست';n.textContent='بنویس پیام رو';n.disabled=!noteOk();var y=$('why');if(y)y.textContent=D.topic?whyNot():''}
  if(s==='out'){n.textContent=nextKid()>=0?'دانش‌آموز بعدی':'برگرد به لیست';b.textContent='تغییر'}}
 $('back').onclick=function(){var s=st.step;
  if(s==='note'){renderList();show('list');return}
  if(s==='out'){renderNote();show('note');return}};
 $('next').onclick=function(){var s=st.step;
- if(s==='note'){D.edited=false;D.msg=compose();st.kids[st.cur].done=true;keep();renderOut();show('out')}
+ if(s==='note'){var same=D.sig===sig()&&clean(D.msg);if(D.edited&&!same){D.prevMsg=D.msg}if(!same){D.edited=false;D.msg=compose();D.sig=sig()}st.kids[st.cur].done=!!clean(D.msg);keep();renderOut();show('out')}
  else if(s==='out'){var n=nextKid();renderList();if(n>=0)openKid(n);else show('list')}};
 
 // ---------- list
 function renderList(){var k=$('kids');k.innerHTML='';var done=0;
  st.kids.forEach(function(c,i){if(c.done)done++;var row=document.createElement('div');row.className='kid'+(c.done?' done':(c.d&&c.d.topic?' draft':''));
   row.innerHTML='<i class="d"></i><span class="n">'+esc(c.name)+'</span><span class="s">'+(c.done?'آماده ✓':(c.d&&c.d.topic?'نیمه‌کاره':''))+'</span><button class="x" type="button" title="حذف">×</button>';
-  row.onclick=function(e){if(e.target.classList.contains('x'))return;openKid(i)};
+  row.tabIndex=0;row.setAttribute('role','button');row.onclick=function(e){if(e.target.classList.contains('x'))return;openKid(i)};row.onkeydown=function(e){if(e.target===row&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openKid(i)}};
   row.querySelector('.x').onclick=function(){if(st.kids[i].done||confirmDel(i)){st.kids.splice(i,1);save();renderList()}};
   k.appendChild(row)});
  $('cDone').textContent=fa(done);$('cAll').textContent=fa(st.kids.length);$('cBar').style.width=(st.kids.length?done/st.kids.length*100:0)+'%';
@@ -325,7 +331,7 @@ $('oneAdd').onclick=function(){addNames($('oneName').value);$('oneName').value='
 $('oneName').onkeydown=function(e){if(e.key==='Enter')$('oneAdd').onclick()};
 function nextKid(){for(var j=1;j<=st.kids.length;j++){var i=(st.cur+j)%st.kids.length;if(!st.kids[i].done)return i}return -1}
 function openKid(i){st.cur=i;var c=st.kids[i];D=c.d?JSON.parse(JSON.stringify(c.d)):blank();
- if(c.done&&D.msg){renderOut();show('out')}else{renderNote();show('note')}}
+ if(c.done&&clean(D.msg)&&D.sig===sig()){renderOut();show('out')}else{renderNote();show('note')}}
 
 // ---------- note (all taps)
 function renderNote(){var k=kidName(),c=st.kids[st.cur];
@@ -340,54 +346,62 @@ function renderNote(){var k=kidName(),c=st.kids[st.cur];
  var od=$('obsOwnD');od.open=!list.length||!!clean(D.obsOwn);$('obsOwn').value=D.obsOwn;warnObs();
  $('strSec').style.display=D.topic?'':'none';
  $('strT').textContent=praise?'یه خوبی دیگه هم داره؟':'یه نقطه‌ی قوتش';$('strS').textContent=praise?'اختیاری':'پیام با این شروع می‌شه';
- opts('str',STR,function(v){return D.str===v},function(v){D.str=D.str===v?'':v;keep();nav()});
+ drawStr();
  $('strOwn').value=D.strOwn;
  }
 function labelsIn(t){var out=[];LABELS.forEach(function(L){var m=t.match(L[0]);if(m)out.push({word:m[0],sug:L[2]})});return out}
-function warnObs(){var L=labelsIn(D.obsOwn+' '+D.strOwn),h='';
+function warnObs(){var L=labelsIn(D.obsOwn),h='';
  if(L.length)h='<div class="alert bad"><b>«'+L.map(function(y){return esc(y.word)}).join('»، «')+'» برچسبه.</b>به جاش بنویس دقیقاً چی دیدی، مثلاً: «'+esc(L[0].sug[0])+'».</div>';
  $('obsWarn').innerHTML=h}
 $('obsOwn').oninput=function(){D.obsOwn=$('obsOwn').value;warnObs();keep();nav()};
-$('strOwn').oninput=function(){D.strOwn=$('strOwn').value;if(clean(D.strOwn))D.str='';warnObs();keep();nav();opts('str',STR,function(v){return D.str===v},function(v){D.str=D.str===v?'':v;keep();nav()})};
-function obsText(){var a=D.obs.slice();if(clean(D.obsOwn))a.push(nodot(D.obsOwn).replace(/^(این روزها|این مدت|اخیراً|این هفته)\s*/,''));return a.join(' و ')}
+$('strOwn').oninput=function(){D.strOwn=$('strOwn').value;if(clean(D.strOwn))D.str='';warnObs();keep();nav();drawStr()};
+function drawStr(){opts('str',STR,function(v){return D.str===v},function(v){D.str=D.str===v?'':v;if(D.str){D.strOwn='';$('strOwn').value='';warnObs()}keep();nav()})}
+function obsText(){var a=D.obs.slice();if(clean(D.obsOwn))a.push(nodot(D.obsOwn));return a.join(' و ')}
 function strText(){return clean(D.strOwn)?nodot(D.strOwn):D.str}
+function whyNot(){if(!D.topic)return 'اول یه موضوع انتخاب کن.';if(!obsText())return D.kind==='praise'?'بگو از چیش تعریف کنیم.':'بگو چی دیدی: یکی از گزینه‌ها رو بزن یا خودت بنویس.';var L=labelsIn(D.obsOwn+' '+D.strOwn);if(L.length)return '«'+L[0].word+'» برچسبه؛ به جاش بنویس دقیقاً چی دیدی.';if(D.kind==='grow'&&!strText())return 'یه نقطه‌ی قوت انتخاب کن؛ پیام با این شروع می‌شه.';return ''}
 function noteOk(){if(!D.topic)return false;if(!obsText())return false;if(labelsIn(D.obsOwn+' '+D.strOwn).length)return false;if(D.kind==='grow'&&!strText())return false;return true}
 
 // ---------- compose
 function tipList(){return (D.kind==='praise'?PRAISE_TIPS:(TIPS[D.topic]||TIPS.other)).map(function(t){return t.replace('{kid}',kidName())})}
-function greetLine(){var g=GREET.filter(function(x){return x.v===st.greet})[0]||GREET[0];return g.t.replace('{kid}',kidName())+'،'}
+function greetLine(){var g=GREET.filter(function(x){return x.v===(st.tone==='formal'&&st.greet==='sal'?'mohtaram':st.greet)})[0]||GREET[0];return g.t.replace('{kid}',kidName())+'،'}
+
+var FW=[['می‌ره','می‌رود'],['میاد','می‌آید'],['میاره','می‌آورد'],['می‌شه','می‌شود'],['می‌ذاره','می‌گذارد'],['می‌ندازه','می‌اندازد'],['می‌نویسه','می‌نویسد'],['می‌زنه','می‌زند'],['می‌کنه','می‌کند'],['می‌پرسه','می‌پرسد'],['می‌خونه','می‌خواند'],['می‌بره','می‌برد'],['می‌ترسه','می‌ترسد'],['می‌گه','می‌گوید'],['می‌ده','می‌دهد'],['می‌مونه','می‌ماند'],['می‌بینه','می‌بیند'],['می‌کنن','می‌کنند'],['می‌شن','می‌شوند'],['داره','دارد'],['براش','برایش'],['برای','برای'],['باهاش','با او'],['ازش','از او'],['بهش','به او'],['خودش','خودش'],['سخته','سخت است'],['مهربونه','مهربان است'],['مرتبه','مرتب است'],['قشنگه','زیباست'],['کامله','کامل است'],['پرتلاشه','پرتلاش است'],['ایده‌ست','ایده است'],['کامل و مرتبه','کامل و مرتب است'],['خوندن','خواندن'],['خوندنش','خواندنش'],['بخونه','بخواند'],['بخونید','بخوانید'],['جاش','جایش'],['بغل‌دستیش','هم‌نیمکتی‌اش'],['تموم','تمام'],['روون‌تر','روان‌تر'],['یه','یک'],['کوچیک','کوچک'],['کوچیکی','کوچکی'],['کوچیکش','کوچکش'],['خونه','خانه'],['رو','را'],['بشینید','بنشینید'],['بخواید','بخواهید'],['بگید','بگویید'],['بدید','بدهید'],['بذارید','بگذارید'],['بذاره','بگذارد'],['بزنه','بزند'],['بکنه','بکند'],['بشه','شود'],['بمونه','بماند'],['کنه','کند'],['بده','بدهد'],['بگه','بگوید'],['هست','هست'],['نمی‌تونم','نمی‌توانم'],['می‌تونه','می‌تواند'],['نیاورده','نیاورده'],['دوست‌های','دوستان'],['دوست داره','دوست دارد'],['اینجا','اینجا'],['اینکه','اینکه'],['همون','همان'],['چطور','چگونه'],['چی','چه'],['اگه','اگر'],['دیگه','دیگر'],['بیا','بیا'],['کمی','کمی'],['اون','آن'],['این‌طوری','این‌گونه'],['تیکه‌تیکه','بخش‌بخش'],['صبحونه‌ی','صبحانه‌ی'],['می‌کنید','می‌کنید'],['هجاش','هجی‌اش'],['زبون','زبان'],['بیشتر','بیشتر'],['هم‌کلاسی‌هاش','هم‌کلاسی‌هایش'],['ریاضیش','ریاضی‌اش'],['املاش','املایش'],['دفترش','دفترش'],['نگید','نگویید'],['براتون','برایتان'],['بهتون','به شما'],['حالتون','حالتان'],['تکلیف‌هاش','تکلیف‌هایش'],['کارهاش','کارهایش'],['نوشته‌هاش','نوشته‌هایش'],['وسایلش','وسایلش'],['سؤال‌هاش','سؤال‌هایش'],['نقاشی‌هاش','نقاشی‌هایش'],['دست‌خطش','دست‌خطش'],['اعتمادبه‌نفسش','اعتمادبه‌نفسش'],['توی','در'],['نوشتن','نوشتن'],['معنیش','معنی‌اش'],['آروم‌تر','آرام‌تر'],['آروم','آرام'],['بقیه','دیگران'],['می‌فهمه','می‌فهمد'],['موندن','ماندن'],['دستیش','دستی‌اش'],['بنویسه','بنویسد'],['کدوم','کدام'],['بگیره','بگیرد'],['نون','نان'],['بشید','شوید'],['نمونده','نمانده'],['ندید','ندهید'],['نمره‌ش','نمره‌اش'],['بچسبونید','بچسبانید'],['کی','چه کسی'],['مهربونانه‌ای','مهربانانه‌ای'],['بیارید','بیاورید'],['بپرسه','بپرسد'],['یه‌جور','یکسان'],['اجراشون','اجرایشان'],['قوی‌تره','قوی‌تر است'],['ببینیدش','ببینید'],['بفهمه','بفهمد'],['روش','رویش'],['پسشون','پسشان'],['برمیاد','برمی‌آید'],['گلدون','گلدان'],['گرفتنه','گرفتن است'],['تا','تا']];
+function formal(t){if(!t)return t;var w=t.split(/(\s+|[.،؛:!؟«»()]+)/);return w.map(function(x){for(var i=0;i<FW.length;i++)if(FW[i][0]===x)return FW[i][1];return x}).join('').replace(/یک بار/g,'یک بار')}
 function compose(){var k=kidName(),w=st.tone==='warm',TT=TOPICS.filter(function(x){return x.v===D.topic})[0]||{},TI=TT['in'],L=[];
  var tk=D.kind+':'+D.topic;if(!D.tips||D.tipsFor!==tk){var tl=tipList();D.tips=tl.slice(0,D.kind==='praise'?2:3);D.tipsFor=tk}
  L.push(greetLine());L.push('');
- L.push(dot(clean($('open').value))||(w?'امیدوارم حالتون خوب باشه.':'با سلام و احترام.'));
- var str=strText(),obs=obsText();
+ L.push(dot(clean($('open').value))||(w?'امیدوارم حالتون خوب باشه.':'امیدوارم حالتان خوب باشد.'));
+ var str=strText(),obs=obsText();if(!w){str=formal(str);obs=formal(obs)}
  if(D.kind==='praise'){
-  L.push(w?'می‌خواستم یه خبر خوب از '+k+' بهتون بدم: این روزها '+obs+'.':'خواستم خبر خوبی از '+k+' خدمتتون بدم: این روزها '+obs+'.');
-  if(str)L.push(w?'تازه '+str+'، و این برام خیلی ارزشمنده.':'همچنین '+str+' و این برای من خیلی ارزشمنده.');
-  L.push('');L.push(w?'برای اینکه این حس خوب ادامه پیدا کنه:':'برای ادامه‌ی این مسیر:');
+  L.push(w?'می‌خواستم یه خبر خوب از '+k+' بهتون بدم: '+(/^(این روزها|این مدت|اخیراً|این هفته|این ماه)/.test(obs)?'':'این روزها ')+obs+'.':'مایلم خبری خوب درباره‌ی '+k+' با شما در میان بگذارم: '+(/^(این روزها|این مدت|اخیراً|این هفته|این ماه)/.test(obs)?'':'این روزها ')+obs+'.');
+  if(str)L.push(w?'تازه '+str+'، و این برام خیلی ارزشمنده.':'همچنین '+str+' و این برای من بسیار ارزشمند است.');
+  if(D.tips.length){L.push('');L.push(w?'برای اینکه این حس خوب ادامه پیدا کنه:':'برای ادامه‌ی این مسیر:')}
  } else {
-  L.push(w?'می‌خواستم کمی از '+k+' توی کلاس براتون بگم. اول اینکه '+str+'؛ این رو توی کلاس خیلی خوب می‌بینم.':'خواستم گزارش کوتاهی از '+k+' در کلاس خدمتتون بدم. اول اینکه '+str+'؛ این رو در کلاس به‌خوبی می‌بینم.');
-  L.push((w?(TI?TI+'، ':'')+'یه جایی هست که با کمک هم می‌تونیم بهترش کنیم: ':(TI?TI.replace('توی','در')+'، ':'')+'موردی هست که با همراهی شما می‌تونیم بهترش کنیم: ')+obs+'.');
+  L.push(w?'می‌خواستم کمی از '+k+' توی کلاس براتون بگم. اول اینکه '+str+'؛ این رو توی کلاس خیلی خوب می‌بینم.':'مایلم گزارش کوتاهی از '+k+' در کلاس با شما در میان بگذارم. نخست اینکه '+str+'؛ این را در کلاس به‌خوبی می‌بینم.');
+  L.push((w?(TI?TI+'، ':'')+'یه جایی هست که با کمک هم می‌تونیم بهترش کنیم: ':(TI?formal(TI.replace('توی','در'))+'، ':'')+'موردی هست که با همراهی شما می‌توانیم بهترش کنیم: ')+obs+'.');
   L.push(w?'من هم توی کلاس حواسم بهش هست و کمکش می‌کنم.':'من هم در کلاس پیگیر این موضوع هستم.');
-  L.push('');L.push(w?'اگه بشه، توی خونه این چند کار کوچیک خیلی کمک می‌کنه:':'خواهش می‌کنم در صورت امکان این چند کار کوچک رو در خونه انجام بدید:');
+  if(D.tips.length){L.push('');L.push(w?'اگه بشه، توی خونه این چند کار کوچیک خیلی کمک می‌کنه:':'خواهشمندم در صورت امکان این چند کار کوچک را در خانه انجام دهید:')};
  }
- D.tips.forEach(function(t,i){L.push(fa(i+1)+'. '+t)});
+ D.tips.forEach(function(t,i){L.push(fa(i+1)+'. '+(w?t:formal(t)))});
  L.push('');
- if(D.kind==='grow')L.push(w?'هر دانش‌آموز با سرعت خودش پیش می‌ره و '+k+' هم داره پیش می‌ره؛ با همراهی شما مطمئنم زود نتیجه‌ش رو می‌بینیم.':'هر دانش‌آموز با سرعت خودش پیش می‌ره و با همراهی شما، به‌زودی پیشرفت '+k+' رو می‌بینیم.');
- L.push(w?'اگه سؤالی داشتید، خوشحال می‌شم بیشتر صحبت کنیم.':'اگر مایل بودید بیشتر صحبت کنیم، در خدمتتون هستم.');
+ if(D.kind==='grow')L.push(w?'هر دانش‌آموز با سرعت خودش یاد می‌گیره؛ با همراهی شما امیدوارم کم‌کم نتیجه‌ش رو ببینیم.':'هر دانش‌آموز با سرعت خودش یاد می‌گیرد؛ امیدوارم با همراهی شما به‌تدریج نتیجه‌اش را ببینیم.');
+ L.push(w?'اگه سؤالی داشتید، خوشحال می‌شم بیشتر صحبت کنیم.':'در صورت تمایل برای گفت‌وگوی بیشتر، در خدمتتان هستم.');
  L.push(dot(clean($('close').value))||(w?'ممنونم که همراه ما هستید.':'از همراهی شما سپاسگزارم.'));
  if(clean($('sign').value))L.push(clean($('sign').value));
  return L.join('\n')}
-function renderOut(){$('tipsNote').textContent=D.edited?'متن رو دستی عوض کردی؛ کارهای خونه رو هم همون بالا توی متن عوض کن.':'';$('oTitle').textContent='پیام برای خانواده‌ی '+kidName();$('msg').value=D.msg;$('cpMsg').textContent='';
+function renderOut(){$('undoBox').style.display=D.prevMsg?'':'none';$('tipsNote').textContent=D.edited?'متن رو دستی عوض کردی؛ کارهای خونه رو هم همون بالا توی متن عوض کن.':'';$('oTitle').textContent='پیام برای خانواده‌ی '+kidName();$('msg').value=D.msg;$('cpMsg').textContent='';
  var b=$('tips');b.innerHTML='';tipList().forEach(function(t){var on=(D.tips||[]).indexOf(t)>=0;var l=document.createElement('label');l.className='tip'+(on?' on':'');l.innerHTML='<input type="checkbox"'+(on?' checked':'')+'><span>'+esc(t)+'</span>';
-  if(D.edited){l.querySelector('input').disabled=true}l.querySelector('input').onchange=function(e){var i=D.tips.indexOf(t);if(e.target.checked&&i<0)D.tips.push(t);if(!e.target.checked&&i>=0)D.tips.splice(i,1);l.classList.toggle('on',e.target.checked);D.msg=compose();$('msg').value=D.msg;keep()};b.appendChild(l)})}
+  if(D.edited){l.querySelector('input').disabled=true}l.querySelector('input').onchange=function(e){var i=D.tips.indexOf(t);if(e.target.checked&&i<0)D.tips.push(t);if(!e.target.checked&&i>=0)D.tips.splice(i,1);l.classList.toggle('on',e.target.checked);D.msg=compose();D.sig=sig();$('msg').value=D.msg;keep()};b.appendChild(l)})}
 function lockTips(){[].forEach.call($('tips').querySelectorAll('input'),function(x){x.disabled=true});$('tipsNote').textContent='متن رو دستی عوض کردی؛ کارهای خونه رو هم همون بالا توی متن عوض کن.'}
-$('msg').oninput=function(){D.msg=$('msg').value;if(!D.edited){D.edited=true;lockTips()}keep()};
+$('msg').oninput=function(){D.msg=$('msg').value;D.prevMsg='';$('undoBox').style.display='none';if(!D.edited){D.edited=true;lockTips()}var ok=!!clean(D.msg);if(st.kids[st.cur].done!==ok){st.kids[st.cur].done=ok}keep()};
+$('undo').onclick=function(){if(!D.prevMsg)return;D.msg=D.prevMsg;D.prevMsg='';D.edited=true;$('msg').value=D.msg;$('undoBox').style.display='none';lockTips();keep()};
 function copyTxt(t){function ok(v){$('cpMsg').textContent=v?'کپی شد ✓ حالا توی پیام‌رسان بچسبونش.':'کپی نشد؛ متن رو انتخاب کن و دستی کپی کن.'}
  function fb(){var a=$('msg');a.focus();a.select();try{ok(document.execCommand('copy'))}catch(e){ok(false)}}
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){ok(true)},fb);else fb()}
 $('cp').onclick=function(){copyTxt($('msg').value)};
-$('share').onclick=function(){var t=$('msg').value;if(navigator.share)navigator.share({text:t}).catch(function(){});else copyTxt(t)};
+$('share').onclick=function(){var t=$('msg').value,tg=window.Telegram&&Telegram.WebApp;
+ if(tg&&tg.initData&&tg.openTelegramLink){copyTxt(t);tg.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(t));return}
+ if(navigator.share)navigator.share({text:t}).catch(function(e){if(!e||e.name!=='AbortError')copyTxt(t)});else copyTxt(t)};
 ['sign','open','close'].forEach(function(id){$(id).oninput=function(){save();nav()}});
 
 // Telegram's own confirm box: the browser one doesn't show in every Telegram app
