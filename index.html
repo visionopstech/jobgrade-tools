@@ -47,16 +47,16 @@ body{background:var(--bg);color:var(--ink);font:15px/1.6 Est,Tahoma,"Segoe UI",s
 <main class="grid" id="grid"></main>
 <p class="foot">هر هفته ابزار جدید اضافه می‌شه · <a href="https://t.me/jobgrademe" id="ch">کانال جاب‌گرید</a></p>
 <script>
-var TOOLS=[{"num": "019", "slug": "email", "title": "ایمیلی که جواب بگیره", "desc": "بگو برای کی و چی می‌خوای؛ AI سه نسخه ایمیل کوتاه و اثرگذار می‌نویسه.", "emoji": "✉️", "label": ""}, {"num": "020", "slug": "aiguide", "title": "هوش مصنوعی برای مامان باباها", "desc": "آموزش قدم‌به‌قدم با نوشته‌ی درشت، برای پدر و مادرهایی که تازه شروع می‌کنن.", "emoji": "🌷", "label": ""}];
+var TOOLS=[{"num": "019", "slug": "email", "title": "ایمیلی که جواب بگیره", "desc": "بگو برای کی و چی می‌خوای؛ AI سه نسخه ایمیل کوتاه و اثرگذار می‌نویسه.", "emoji": "✉️", "label": ""}, {"num": "020", "slug": "aiguide", "title": "هوش مصنوعی برای مامان باباها", "desc": "آموزش قدم‌به‌قدم با نوشته‌ی درشت، برای پدر و مادرهایی که تازه شروع می‌کنن.", "emoji": "🌷", "label": ""}, {"num": "024", "slug": "teacher", "title": "پیام به خانواده‌ها", "desc": "برای معلم‌ها: یادداشتت درباره‌ی هر دانش‌آموز رو با چند لمس به یه پیام محترمانه برای خانواده‌ش تبدیل کن.", "emoji": "🍎", "label": ""}];
 var tg=window.Telegram&&Telegram.WebApp, inTg=!!(tg&&tg.initData);
 try{sessionStorage.setItem('jg_cat','1')}catch(e){}
 var sp=inTg&&tg.initDataUnsafe.start_param, q=new URLSearchParams(location.search).get('tool');
 var jump=TOOLS.find(function(t){return t.slug===(sp||q)});
-if(jump){location.replace('tools/'+jump.slug+'.html?v=12011129')}
+if(jump){location.replace('tools/'+jump.slug+'.html?v=12031030')}
 else if(inTg){try{fetch('https://jobgrade-ai.ali-jaccobi.workers.dev/sync',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op:'open',tool:'catalog',initData:tg.initData})}).catch(function(){})}catch(e){}}
 var g=document.getElementById('grid');
 TOOLS.forEach(function(t){
-  var a=document.createElement('a'); a.className='card'; a.href='tools/'+t.slug+'.html?v=12011129';
+  var a=document.createElement('a'); a.className='card'; a.href='tools/'+t.slug+'.html?v=12031030';
   a.innerHTML='<span class="emo">'+t.emoji+'</span><span class="lbl">'+t.label+'</span><span class="ttl"></span><span class="dsc"></span><span class="go">باز کن</span>';
   a.querySelector('.ttl').textContent=t.title; a.querySelector('.dsc').textContent=t.desc;
   if(inTg)a.addEventListener('click',function(){try{tg.HapticFeedback.impactOccurred('light')}catch(e){}});

@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>پیام به خانواده‌ها | جعبه ابزار جابگرید</title>
+<style>
+@font-face{font-family:Est;font-weight:400;src:url("../assets/est-400.woff2") format("woff2");font-display:swap}
+@font-face{font-family:Est;font-weight:700;src:url("../assets/est-700.woff2") format("woff2");font-display:swap}
+@font-face{font-family:Est;font-weight:900;src:url("../assets/est-900.woff2") format("woff2");font-display:swap}
+:root{--ink:#ffffff;--mute:#a9bccd;--teal:#3fc1cb;--orange:#f77f00;--red:#ff6b5e;--glass:rgba(255,255,255,.07);--glass2:rgba(255,255,255,.14);--ln:rgba(255,255,255,.22)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{color:var(--ink);font:16px/1.6 Est,Tahoma,"Segoe UI",sans-serif;background:#0b1424;background-image:radial-gradient(circle at 30% 0%,#1f6f7a 0%,#14233b 50%,#0b1424 100%);background-attachment:fixed;min-height:100vh}
+.app{max-width:520px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:14px 20px 0}
+.head{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
+.head b{color:#fff;font-size:14px}
+.screen{display:none;flex:1;flex-direction:column;padding-bottom:120px;animation:in .25s ease}
+.screen.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.step{margin:24px 0 0;font-size:13px;color:#8fd3da}
+.q{margin:4px 0 0;font-size:25px;font-weight:900;line-height:1.45}
+.sub{margin:8px 0 0;color:var(--mute);font-size:14px;line-height:1.9}
+.fields{display:grid;gap:14px;margin:20px 0 0}
+.fld{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.fld input,.fld textarea{font:inherit;font-size:16px;color:#fff;background:var(--glass);border:1.5px solid var(--ln);border-radius:14px;padding:12px 14px;min-height:50px;width:100%;outline:none;line-height:1.8}
+.fld textarea{min-height:96px;resize:vertical}
+.fld input:focus,.fld textarea:focus{border-color:var(--teal);background:rgba(63,193,203,.08)}
+.fld input::placeholder,.fld textarea::placeholder{color:#6f8399}
+.fld small{font-size:12.5px;color:#7f93a8;line-height:1.7}
+.seg{display:flex;gap:8px;margin-top:10px;background:var(--glass);border-radius:16px;padding:5px}
+.seg button{flex:1;font:inherit;font-size:15px;color:#fff;background:transparent;border:0;border-radius:12px;padding:11px 6px;cursor:pointer;line-height:1.4}
+.seg button small{display:block;font-size:11.5px;color:var(--mute)}
+.seg button.on{background:#fff;color:#14233b;font-weight:900}
+.seg button.on small{color:#5a6a80}
+.lbl{margin:24px 0 0;font-size:15px;font-weight:700}
+.kinds{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.kinds button{font:inherit;font-size:14px;color:#fff;padding:9px 14px;border-radius:30px;background:var(--glass);border:1px solid var(--ln);cursor:pointer}
+.kinds button.on{background:var(--teal);color:#0b1424;font-weight:900;border-color:var(--teal)}
+.kinds.sm button{font-size:13px;padding:7px 12px}
+.nav{position:fixed;bottom:0;left:0;right:0;padding:12px 20px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(0deg,#0b1424 60%,rgba(11,20,36,0));display:flex;gap:10px;max-width:520px;margin:0 auto}
+.nav button{font:inherit;font-weight:900;font-size:16px;border:0;border-radius:16px;padding:16px;cursor:pointer;color:#fff}
+.nav .back{flex:.45;background:#22324a}
+.nav .next{flex:1;background:var(--orange)}
+.nav button[disabled]{opacity:.45}
+.alert{margin:14px 0 0;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.9}
+.alert b{display:block;margin-bottom:2px}
+.alert.bad{background:rgba(255,107,94,.14);color:#ffc4bd;border:1px solid rgba(255,107,94,.35)}
+.alert.warn{background:rgba(247,127,0,.13);color:#ffd2a1;border:1px solid rgba(247,127,0,.35)}
+.alert.ok{background:rgba(63,193,203,.12);color:#a8e9ee;border:1px solid rgba(63,193,203,.35)}
+.why{margin:16px 0 0;border-radius:16px;padding:14px 16px;background:var(--glass);font-size:14px;line-height:2;color:#d5e2ee}
+.why b{color:#fff}
+.hero{margin:26px 0 0;text-align:center}
+.hero .ic{font-size:54px;line-height:1}
+.steps3{display:grid;gap:10px;margin:22px 0 0}
+.steps3 div{display:flex;gap:12px;align-items:flex-start;background:var(--glass);border-radius:16px;padding:12px 14px;font-size:14.5px;line-height:1.8}
+.steps3 b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#0b1424;display:flex;align-items:center;justify-content:center;font-weight:900}
+/* class list */
+.bar{display:flex;justify-content:space-between;align-items:center;margin:18px 0 0;font-size:14px;color:var(--mute)}
+.bar b{color:#fff}
+.meter{height:8px;border-radius:5px;background:rgba(255,255,255,.12);margin:8px 0 0;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--teal);border-radius:5px;transition:width .3s}
+.kids{display:grid;gap:8px;margin:16px 0 0}
+.kid{display:flex;align-items:center;gap:10px;background:var(--glass);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;cursor:pointer;font:inherit;color:#fff;text-align:right;width:100%}
+.kid .n{flex:1;font-size:16px}
+.kid .s{font-size:12.5px;color:var(--mute)}
+.kid .d{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.2);flex:none}
+.kid.done .d{background:var(--teal)}
+.kid.done .s{color:#8fe0e6}
+.kid.draft .d{background:var(--orange)}
+.small{font:inherit;font-size:13.5px;color:#fff;background:var(--glass2);border:1px solid var(--ln);border-radius:20px;padding:7px 14px;cursor:pointer}
+.link{all:unset;cursor:pointer;color:var(--teal);font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0 0}
+.addrow{display:flex;gap:8px;margin:12px 0 0}
+.addrow input{flex:1;font:inherit;font-size:16px;color:#fff;background:var(--glass);border:1.5px solid var(--ln);border-radius:14px;padding:10px 14px;outline:none;min-width:0}
+.addrow button{font:inherit;font-weight:700;font-size:15px;color:#0b1424;background:var(--teal);border:0;border-radius:14px;padding:0 18px;cursor:pointer}
+/* questions */
+.qa{margin:16px 0 0;background:var(--glass);border-radius:18px;padding:14px 16px;border:1px solid var(--ln)}
+.qa .qq{font-weight:700;font-size:15.5px;line-height:1.8}
+.qa .qh{font-size:13px;color:var(--mute);margin:2px 0 8px;line-height:1.8}
+.qa textarea,.qa input{font:inherit;font-size:16px;color:#fff;background:rgba(0,0,0,.18);border:1.5px solid var(--ln);border-radius:12px;padding:10px 12px;width:100%;outline:none;line-height:1.8}
+.qa textarea{min-height:70px;resize:vertical}
+.qa textarea:focus,.qa input:focus{border-color:var(--teal)}
+.qa.need{border-color:rgba(247,127,0,.6)}
+.tag{display:inline-block;font-size:11.5px;border-radius:10px;padding:1px 8px;margin-right:6px;vertical-align:2px;background:rgba(247,127,0,.25);color:#ffd2a1;font-weight:400}
+.tag.opt{background:rgba(255,255,255,.12);color:var(--mute)}
+.swap{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.swap button{font:inherit;font-size:13px;color:#fff;background:rgba(255,255,255,.1);border:1px dashed var(--ln);border-radius:12px;padding:6px 10px;cursor:pointer;text-align:right;line-height:1.6}
+/* tips */
+.tips{display:grid;gap:8px;margin:10px 0 0}
+.tip{display:flex;gap:10px;align-items:flex-start;background:var(--glass);border:1px solid var(--ln);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.8;cursor:pointer}
+.tip input{width:20px;height:20px;accent-color:var(--orange);flex:none;margin-top:4px}
+.tip.on{border-color:var(--teal);background:rgba(63,193,203,.1)}
+/* result */
+.msg{margin:14px 0 0;background:#f7f3ea;color:#1b2430;border-radius:18px;padding:16px;font-size:15px;line-height:2.05}
+.msg textarea{all:unset;display:block;width:100%;min-height:380px;white-space:pre-wrap;font:inherit;font-size:15px;line-height:2.05;color:#1b2430}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0}
+.btns button{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:14px;padding:13px;cursor:pointer}
+.btns .c{background:var(--teal);color:#0b1424}
+.btns .w{background:#25d366;color:#0b1424}
+.checks{margin:14px 0 0;display:grid;gap:6px;font-size:13.5px;color:#b9e9ed}
+.checks div::before{content:"✓ ";color:var(--teal);font-weight:900}
+.copied{font-size:13.5px;color:var(--teal);text-align:center;margin-top:8px;min-height:20px}
+.foot{font-size:12.5px;color:#7f93a8;margin:18px 0 0;line-height:1.9}
+</style>
+<script src="https://telegram.org/js/telegram-web-app.js?59"></script>
+<link rel="manifest" href="teacher.webmanifest"><link rel="apple-touch-icon" href="../assets/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#14233b">
+</head>
+<body>
+<style>
+.kid{padding:10px 12px}
+.nav .back{white-space:nowrap;font-size:15px;flex:none;padding:16px 18px}
+.kid .x{width:34px;height:34px;border-radius:50%;border:0;background:transparent;color:#7f93a8;font-size:18px;cursor:pointer;flex:none}
+.sec{margin:22px 0 0}
+.sec .t{font-size:15px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sec .t small{font-size:12px;color:var(--mute);font-weight:400}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.opts button{font:inherit;font-size:14px;line-height:1.6;color:#fff;padding:9px 13px;border-radius:16px;background:var(--glass);border:1px solid var(--ln);cursor:pointer;text-align:right}
+.opts button.on{background:var(--teal);color:#0b1424;font-weight:700;border-color:var(--teal)}
+.own{margin:8px 0 0}
+.own summary{cursor:pointer;color:var(--teal);font-size:13.5px;min-height:34px;display:flex;align-items:center}
+.own input,.own textarea{font:inherit;font-size:15px;color:#fff;background:var(--glass);border:1.5px solid var(--ln);border-radius:12px;padding:10px 12px;width:100%;outline:none;line-height:1.8}
+.own textarea{min-height:64px;resize:vertical}
+details.more{margin-top:18px;background:var(--glass);border-radius:16px;padding:4px 14px}
+details.more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:14px;color:var(--mute)}
+details.more[open]{padding-bottom:14px}
+.kidname{display:flex;gap:8px;align-items:center;margin:10px 0 0;font-size:14px;color:var(--mute)}
+</style>
+<div class="app">
+  <div class="head"><span>جعبه ابزار جابگرید</span><b>پیام به خانواده‌ها</b></div>
+
+  <section class="screen" data-s="list">
+    <div class="q" id="lTitle">پیام برای کدوم دانش‌آموز؟</div>
+    <div class="sub" id="lSub" style="color:var(--mute);font-size:14px;margin:-4px 0 6px">اسم دانش‌آموز رو بزن، چند تا گزینه رو لمس کن، پیام آماده‌ست. برچسب نمی‌زنه و با یه نقطه‌ی قوت شروع می‌کنه.</div>
+    <div class="bar"><span><b id="cDone">۰</b> از <b id="cAll">۰</b> پیام آماده</span></div>
+    <div class="meter"><i id="cBar" style="width:0"></i></div>
+    <div id="emptyBox">
+      <div class="fields"><label class="fld">اسم دانش‌آموزها، هر خط یه اسم<textarea id="bulk" style="min-height:140px" placeholder="علی&#10;نازنین&#10;سارا&#10;..."></textarea><small>لیست کلاس رو از هر جایی کپی کن و اینجا بذار. فقط یه بار لازمه.</small></label>
+        <label class="fld">اسم خودت زیر پیام‌ها<input id="sign" placeholder="مثلاً خانم رضایی، معلم پایه‌ی سوم"></label></div>
+      <div class="row"><button class="small" type="button" id="bulkAdd">ذخیره‌ی لیست</button></div>
+    </div>
+    <div class="kids" id="kids"></div>
+    <div class="addrow" id="addOne"><input id="oneName" placeholder="اضافه کردن یه اسم"><button type="button" id="oneAdd">+</button></div>
+    <details class="more" id="setD"><summary>⚙️ تنظیمات پیام (اختیاری)</summary>
+      <div class="fields" id="signBox"></div>
+      <div class="lbl">لحنت</div>
+      <div class="seg" id="tone"><button type="button" data-v="warm">گرم و خودمونی</button><button type="button" data-v="formal">رسمی و مؤدبانه</button></div>
+      <div class="lbl" style="margin-top:12px">خطاب به خانواده</div>
+      <div class="kinds sm" id="greet"></div>
+      <div class="fields">
+        <label class="fld">جمله‌ی شروع همیشگیت<input id="open" placeholder="امیدوارم حالتون خوب باشه."></label>
+        <label class="fld">جمله‌ی پایانی همیشگیت<input id="close" placeholder="ممنونم که همراه ما هستید."></label>
+      </div>
+      <div class="row" style="margin-top:14px"><button class="small" type="button" id="reset">🗑 پاک کردن همه و شروع از اول</button></div>
+    </details>
+  </section>
+
+  <section class="screen" data-s="note">
+    <div class="step" id="nStep"></div>
+    <div class="q" id="nTitle"></div>
+    <div class="seg" id="kind"><button type="button" data-v="grow">یه چیزی رو بهتر کنیم</button><button type="button" data-v="praise">تشویق</button></div>
+    <div class="sec"><div class="t">موضوع</div><div class="opts" id="topic"></div></div>
+    <div class="sec" id="obsSec"><div class="t"><span id="obsT">چی دیدی؟</span><small>یکی یا دو تا</small></div><div class="opts" id="obs"></div>
+      <details class="own" id="obsOwnD"><summary>یا خودت بنویس</summary><textarea id="obsOwn" placeholder="دقیقاً چی دیدی؟ مثل یه دوربین بنویس"></textarea><div id="obsWarn"></div></details></div>
+    <div class="sec" id="strSec"><div class="t"><span id="strT">یه نقطه‌ی قوتش</span><small id="strS">پیام با این شروع می‌شه</small></div><div class="opts" id="str"></div>
+      <details class="own"><summary>یا خودت بنویس</summary><input id="strOwn" placeholder="مثلاً نقاشی‌هاش خیلی قشنگه"></details></div>
+  </section>
+
+  <section class="screen" data-s="out">
+    <div class="step">پیام آماده‌ست</div>
+    <div class="q" id="oTitle"></div>
+    <div class="msg"><textarea id="msg"></textarea></div>
+    <div class="btns"><button class="c" type="button" id="cp">کپی پیام</button><button class="w" type="button" id="share">فرستادن…</button></div>
+    <div class="copied" id="cpMsg"></div>
+    <details class="more"><summary>کارهای پیشنهادی برای خونه رو عوض کن</summary><div class="tips" id="tips"></div><div class="foot" id="tipsNote"></div></details>
+    <div class="foot">هر جای متن رو بخوای، مستقیم توی کادر بالا عوض کن.</div>
+  </section>
+</div>
+<div class="nav"><button class="back" type="button" id="back">قبلی</button><button class="next" type="button" id="next">ادامه</button></div>
+
+<script>
+(function(){
+var KEY='jg-tool-024-v3';
+function $(id){return document.getElementById(id)}
+function fa(n){return String(n).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function clean(s){return (s||'').replace(/\s+/g,' ').trim()}
+function dot(s){s=clean(s);if(!s)return s;return /[.!؟?…]$/.test(s)?s:s+'.'}
+function nodot(s){return clean(s).replace(/[.!؟?…]+$/,'')}
+
+var GREET=[{v:'sal',t:'سلام خانواده‌ی عزیز {kid}'},{v:'mohtaram',t:'خانواده‌ی محترم {kid}'},{v:'valed',t:'والدین گرامی {kid}'},{v:'madar',t:'سلام، وقتتون بخیر'}];
+var TOPICS=[
+ {v:'read',t:'خوندن',in:'توی خوندن'},{v:'write',t:'نوشتن و املا',in:'توی نوشتن و املا'},{v:'math',t:'ریاضی',in:'توی ریاضی'},
+ {v:'focus',t:'تمرکز',in:'موقع کار کردن سر کلاس'},{v:'hw',t:'تکلیف',in:'توی انجام تکلیف‌ها'},{v:'org',t:'نظم و وسایل',in:'توی مرتب نگه داشتن وسایلش'},
+ {v:'friends',t:'هم‌کلاسی‌ها',in:'توی رابطه با هم‌کلاسی‌هاش'},{v:'talk',t:'مشارکت',in:'توی مشارکت سر کلاس'},{v:'rules',t:'قانون‌های کلاس',in:'توی رعایت قانون‌های کلاس'},
+ {v:'conf',t:'اعتمادبه‌نفس',in:'توی اعتمادبه‌نفس'},{v:'other',t:'موضوع دیگه',in:''}];
+var OBS={
+ read:['موقع خوندن بلند، کلمه‌های جدید رو جا می‌ندازه','هجی کردن کلمه‌های بلند هنوز براش سخته','متن رو می‌خونه ولی کمتر می‌تونه معنیش رو تعریف کنه','آروم‌تر از بقیه می‌خونه'],
+ write:['توی املا حروف شبیه به هم رو جابه‌جا می‌نویسه','موقع نوشتن بعضی کلمه‌ها رو جا می‌ندازه','اندازه‌ی حروفش هنوز یکدست نیست','نوشتنش رو نیمه‌کاره می‌ذاره'],
+ math:['جمع و تفریق با انتقال هنوز براش سخته','جدول ضرب رو هنوز کامل بلد نیست','توی مسئله‌های متنی کمتر می‌فهمه چی خواسته شده','عجله می‌کنه و اشتباه محاسباتی داره'],
+ focus:['وسط درس چند بار از جاش بلند می‌شه','کارش رو نیمه‌کاره می‌ذاره','موقع توضیح با بغل‌دستیش حرف می‌زنه','حواسش زود به چیزهای دور و برش پرت می‌شه'],
+ hw:['تکلیف‌ها رو چند بار ناقص آورده','چند بار تکلیفش رو نیاورده','تکلیف رو با عجله انجام می‌ده'],
+ org:['وسایل لازم رو چند بار جا گذاشته','دفترش هنوز مرتب نیست','برگه‌ها و وسایلش رو گم می‌کنه'],
+ friends:['موقع بازی گاهی با هم‌کلاسی‌هاش بحثش می‌شه','زنگ تفریح بیشتر تنها بازی می‌کنه','منتظر نوبت موندن براش سخته'],
+ talk:['کمتر دستش رو برای جواب دادن بالا می‌بره','جلوی بقیه حرف زدن براش سخته','سؤال‌هاش رو کمتر می‌پرسه'],
+ rules:['وسط حرف بقیه حرف می‌زنه','قانون‌های کلاس رو گاهی فراموش می‌کنه','وقتی ناراحت می‌شه با صدای بلند جواب می‌ده'],
+ conf:['زود می‌گه «نمی‌تونم»','از اشتباه کردن خیلی می‌ترسه','کار تازه رو دیر شروع می‌کنه'],other:[]};
+var GOOD={
+ read:['خوندنش خیلی روون‌تر شده','داستان‌ها رو با حس می‌خونه','کتاب خوندن رو دوست داره'],
+ write:['املاش خیلی بهتر شده','دست‌خطش مرتب‌تر شده','نوشته‌هاش پر از ایده‌ست'],
+ math:['ریاضیش خیلی خوب پیش می‌ره','مسئله‌ها رو با حوصله حل می‌کنه','راه‌حل‌های خلاقانه پیدا می‌کنه'],
+ focus:['تمرکزش سر کلاس خیلی بهتر شده','کارهاش رو تا آخر تموم می‌کنه'],
+ hw:['تکلیف‌هاش همیشه کامل و مرتبه','تکلیف‌ها رو سر وقت میاره'],
+ org:['وسایلش همیشه کامله','دفترش خیلی مرتبه'],
+ friends:['با هم‌کلاسی‌هاش خیلی مهربونه','به بقیه کمک می‌کنه','دوست‌های خوبی پیدا کرده'],
+ talk:['سر کلاس زیاد مشارکت می‌کنه','سؤال‌های خوبی می‌پرسه','جلوی کلاس راحت‌تر حرف می‌زنه'],
+ rules:['قانون‌های کلاس رو خیلی خوب رعایت می‌کنه','به بقیه هم یادآوری می‌کنه'],
+ conf:['اعتمادبه‌نفسش خیلی بیشتر شده','کارهای تازه رو با شوق شروع می‌کنه'],other:[]};
+var STR=['با هم‌کلاسی‌هاش مهربونه','سؤال‌های خوبی می‌پرسه','خیلی پرتلاشه','همیشه با انرژی میاد','به بقیه کمک می‌کنه','دست‌خطش مرتبه','توی ریاضی خوب پیش می‌ره','کارهای دستیش قشنگه'];
+var TIPS={
+ read:['هر شب ۱۰ دقیقه کنار {kid} بشینید و ازش بخواید یه صفحه از کتاب داستانش رو بلند بخونه. فقط گوش بدید و آخرش یه چیز خوب درباره‌ی خوندنش بگید.',
+  'وقتی به کلمه‌ای گیر کرد، فوری جواب رو نگید؛ چند ثانیه صبر کنید و بگید «بیا با هم هجاش کنیم».',
+  'بعد از خوندن، ازش بپرسید «این قسمت درباره‌ی چی بود؟» تا معنی متن رو هم تمرین کنه.',
+  'تابلوها، اسم مغازه‌ها و برچسب خوراکی‌ها رو توی روزمره با هم بخونید؛ خوندن رو به بازی تبدیل کنید.'],
+ write:['روزی ۵ کلمه از درس همون روز رو براش بگید تا بنویسه، بعد خودش با کتاب مقایسه کنه و درستش کنه.',
+  'به جای پاک کردن غلط‌ها، ازش بپرسید «فکر می‌کنی کدوم کلمه رو باید دوباره نگاه کنی؟»',
+  'هفته‌ای یه بار ازش بخواید یه نامه‌ی کوتاه برای یکی از اعضای خانواده بنویسه.',
+  'میز و نورش رو موقع نوشتن مرتب کنید و دقت کنید مداد رو درست دستش بگیره.'],
+ math:['توی خرید روزانه ازش بخواید حساب کنه: «دو تا نون، هر کدوم این‌قدر؛ چقدر می‌شه؟»',
+  'روزی ۵ دقیقه با هم یه بازی عددی کنید، مثل جدول ضرب با تاس یا شمردن پله‌ها.',
+  'وقتی مسئله‌ای رو حل می‌کنه، ازش بخواید بلند توضیح بده چطور به جواب رسید؛ اشتباه‌ها همین‌جا پیدا می‌شن.',
+  'برای تمرین، از وسایل واقعی کمک بگیرید: حبوبات، دکمه یا خوراکی برای شمردن و تقسیم کردن.'],
+ focus:['موقع درس خوندن توی خونه تلویزیون و گوشی رو دور کنید و یه جای ثابت و آروم براش بذارید.',
+  'کار رو تیکه‌تیکه کنید: ۱۵ دقیقه کار، ۵ دقیقه استراحت.',
+  'قبل از شروع، با هم بگید امروز دقیقاً چه کارهایی باید انجام بشه، و هر کدوم تموم شد تیک بزنه.',
+  'خواب کافی و صبحونه‌ی خوب، تمرکز صبح‌ها توی کلاس رو خیلی بهتر می‌کنه.'],
+ hw:['یه ساعت ثابت برای تکلیف بذارید، مثلاً بعد از ناهار و استراحت، هر روز همون ساعت.',
+  'هر شب قبل از خواب، ۲ دقیقه با هم دفتر تکالیف رو نگاه کنید تا مطمئن بشید چیزی جا نمونده.',
+  'تکلیف رو جاش انجام ندید؛ کنارش باشید و فقط وقتی گیر کرد راهنمایی کنید.',
+  'وقتی تکلیفش رو کامل کرد، زحمتش رو ببینید و بگید؛ نه فقط نمره‌ش رو.'],
+ org:['هر شب کیفش رو با هم طبق برنامه‌ی فردا ببندید، تا کم‌کم خودش عادت کنه.',
+  'یه برگه‌ی ساده‌ی «چیزهایی که هر روز لازم دارم» بچسبونید کنار در یا روی کیفش.',
+  'برای وسایلش جای ثابت تعیین کنید: یه جعبه برای مداد و پاک‌کن، یه قفسه برای کتاب‌ها.'],
+ friends:['هر روز ازش بپرسید امروز با کی بازی کرده و چی شده؛ فقط گوش بدید و قضاوت نکنید.',
+  'توی خونه با بازی‌های نوبتی تمرین کنید که چطور منتظر نوبت بمونه و چطور اگه ناراحت شد با کلمه بگه.',
+  'اگه شد، یکی از هم‌کلاسی‌هاش رو برای بازی دعوت کنید.',
+  'وقتی کار مهربونانه‌ای ازش دیدید، دقیقاً همون کار رو به زبون بیارید و تشویقش کنید.'],
+ talk:['سر شام ازش بخواید یه چیز جالب از مدرسه تعریف کنه و همه با دقت گوش کنید.',
+  'تشویقش کنید سؤال‌هاش رو بلند بپرسه؛ توی خونه هر سؤالش رو جدی بگیرید.',
+  'قبل از یه کار کلاسی که باید جلوی بقیه حرف بزنه، توی خونه یه بار با هم تمرینش کنید.'],
+ rules:['قانون‌های خونه رو کم و روشن نگه دارید و همیشه یه‌جور اجراشون کنید.',
+  'وقتی قانونی رو رعایت کرد، همون لحظه ببینیدش و بگید؛ تشویق به موقع از تذکر قوی‌تره.',
+  'وقتی کار اشتباهی کرد، به جای دعوا با هم فکر کنید دفعه‌ی بعد چی کار می‌تونه بکنه.',
+  'درباره‌ی قانون‌های کلاس ازش بپرسید و کمکش کنید دلیل هر کدوم رو بفهمه.'],
+ conf:['تلاشش رو تشویق کنید، نه فقط نتیجه رو: «دیدم چقدر روش وقت گذاشتی.»',
+  'کارهای کوچیکی رو که از پسشون برمیاد به خودش بسپرید، مثل چیدن سفره یا آب دادن گلدون.',
+  'از مقایسه با خواهر و برادر یا بچه‌های دیگه پرهیز کنید.',
+  'وقتی اشتباه کرد، بگید «اشتباه بخشی از یاد گرفتنه» و با هم دوباره امتحان کنید.'],
+ other:['هر روز چند دقیقه درباره‌ی مدرسه باهاش حرف بزنید و فقط گوش بدید.',
+  'پیشرفت‌های کوچیکش رو ببینید و به زبون بیارید.',
+  'هر وقت نکته‌ای دیدید، به من خبر بدید تا با هم هماهنگ باشیم.']};
+var PRAISE_TIPS=['به خود {kid} هم بگید که معلمش ازش تعریف کرده؛ شنیدنش از زبون شما خیلی اثر داره.',
+ 'ازش بخواید براتون تعریف کنه چطور این کار رو انجام می‌ده؛ این‌طوری بیشتر بهش افتخار می‌کنه.',
+ 'تلاشش رو ببینید و بگید، نه فقط نتیجه رو؛ این باعث می‌شه همین مسیر رو ادامه بده.',
+ 'اگه دوست داشت، یه چالش کمی سخت‌تر توی همین زمینه بهش پیشنهاد بدید.'];
+
+
+var LABELS=[
+ [/تنبل/,'تنبل',['تکلیف‌ها رو این هفته ۲ بار نیمه‌کاره آورده','برای شروع کار به تشویق بیشتری نیاز داره']],
+ [/شلوغ|شیطون/,'شلوغ',['وسط درس چند بار از جاش بلند می‌شه','موقع توضیح من با بغل‌دستیش حرف می‌زنه']],
+ [/بی\s?‌?ادب|بی\s?‌?تربیت/,'بی‌ادب',['وقتی ناراحت می‌شه، با صدای بلند جواب می‌ده','گاهی وسط حرف بقیه حرف می‌زنه']],
+ [/حواس\s?‌?پرت|بی\s?‌?دقت|گیج/,'حواس‌پرت',['وسط کار چند بار تمرکزش قطع می‌شه','کلمه‌ها یا عددها رو موقع نوشتن جا می‌ندازه']],
+ [/ضعیف/,'ضعیف',['هنوز ... رو بدون کمک انجام نمی‌ده','توی ... به تمرین بیشتری نیاز داره']],
+ [/خنگ|کند\s?‌?ذهن|کم\s?‌?هوش|عقب\s?‌?مونده|عقب\s?‌?مانده/,'کند‌ذهن',['برای یاد گرفتن ... به زمان بیشتری نیاز داره']],
+ [/بیش\s?‌?فعال|ADHD/i,'بیش‌فعال (تشخیص پزشکی)',['نشستن طولانی سر جاش براش سخته']],
+ [/بی\s?‌?نظم|شلخته|نامرتب/,'بی‌نظم',['چند بار وسایل لازم رو جا گذاشته','دفترش رو هنوز مرتب نگه نمی‌داره']],
+ [/لجباز|لجبازی|یک\s?‌?دنده/,'لجباز',['وقتی کاری رو نمی‌خواد، قبول کردنش طول می‌کشه']],
+ [/پرخاشگر|وحشی|دعوایی|کتک\s?‌?کار/,'پرخاشگر',['این هفته ۲ بار موقع بازی با هم‌کلاسیش دعواش شد']],
+ [/گوشه\s?‌?گیر|منزوی|خجالتی/,'گوشه‌گیر',['زنگ تفریح بیشتر تنها بازی می‌کنه','کمتر دستش رو برای جواب دادن بالا می‌بره']],
+ [/دروغگو/,'دروغگو',['یه بار درباره‌ی تکلیفش چیزی گفت که با دفترش نمی‌خوند']],
+ [/بدخط/,'بدخط',['اندازه‌ی حروفش هنوز یکدست نیست']],
+ [/بی\s?‌?علاقه|بی\s?‌?انگیزه/,'بی‌انگیزه',['توی ... کمتر داوطلب می‌شه']],
+ [/مشکل\s?‌?دار/,'مشکل‌دار',['دقیقاً بگو چی دیدی']],
+ [/بد\s?‌?رفتار/,'بدرفتار',['دقیقاً بگو چه رفتاری دیدی']]];
+
+
+var st={step:'',greet:'sal',tone:'warm',kids:[],cur:-1,hist:[]};
+var D={};
+function blank(){return {kind:'grow',topic:'',obs:[],obsOwn:'',str:'',strOwn:'',when:'',tips:null,msg:'',edited:false}}
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){st.greet=d.greet||st.greet;st.tone=d.tone||st.tone;st.kids=d.kids||[];['sign','open','close'].forEach(function(k){$(k).value=d[k]||''});return true}}catch(e){}return false}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({greet:st.greet,tone:st.tone,kids:st.kids,sign:$('sign').value,open:$('open').value,close:$('close').value}))}catch(e){}}
+function first(n){return clean(n).split(' ')[0]}
+function kidName(){return st.kids[st.cur]?first(st.kids[st.cur].name):''}
+function keep(){if(st.cur>=0&&st.kids[st.cur]){st.kids[st.cur].d=D;save()}}
+
+function seg(id,obj,key,cb){[].forEach.call($(id).children,function(x){x.className=obj[key]===x.dataset.v?'on':'';x.onclick=function(){obj[key]=x.dataset.v;seg(id,obj,key,cb);cb&&cb()}})}
+function opts(box,list,isOn,onTap){var b=$(box);b.innerHTML='';list.forEach(function(o){var v=typeof o==='string'?o:o.v,t=typeof o==='string'?o:o.t;var x=document.createElement('button');x.type='button';x.textContent=t.replace('{kid}','...');if(isOn(v))x.className='on';x.onclick=function(){onTap(v);opts(box,list,isOn,onTap)};b.appendChild(x)})}
+
+// ---------- screens
+function show(s,noHist){if(!noHist&&st.step&&st.step!==s)st.hist.push(st.step);st.step=s;[].forEach.call(document.querySelectorAll('.screen'),function(x){x.classList.toggle('on',x.dataset.s===s)});window.scrollTo(0,0);nav()}
+function nav(){var s=st.step,b=$('back'),n=$('next');b.style.display='';n.style.display='';n.disabled=false;b.textContent='قبلی';
+ if(s==='list'){b.style.display='none';n.style.display='none';document.querySelector('.nav').style.display='none'}else document.querySelector('.nav').style.display='';
+ if(s==='note'){b.textContent='لیست دانش‌آموزها';n.textContent='بنویس پیام رو';n.disabled=!noteOk()}
+ if(s==='out'){n.textContent=nextKid()>=0?'دانش‌آموز بعدی':'برگرد به لیست';b.textContent='تغییر'}}
+$('back').onclick=function(){var s=st.step;
+ if(s==='note'){renderList();show('list');return}
+ if(s==='out'){renderNote();show('note');return}};
+$('next').onclick=function(){var s=st.step;
+ if(s==='note'){D.edited=false;D.msg=compose();st.kids[st.cur].done=true;keep();renderOut();show('out')}
+ else if(s==='out'){var n=nextKid();renderList();if(n>=0)openKid(n);else show('list')}};
+
+// ---------- list
+function renderList(){var k=$('kids');k.innerHTML='';var done=0;
+ st.kids.forEach(function(c,i){if(c.done)done++;var row=document.createElement('div');row.className='kid'+(c.done?' done':(c.d&&c.d.topic?' draft':''));
+  row.innerHTML='<i class="d"></i><span class="n">'+esc(c.name)+'</span><span class="s">'+(c.done?'آماده ✓':(c.d&&c.d.topic?'نیمه‌کاره':''))+'</span><button class="x" type="button" title="حذف">×</button>';
+  row.onclick=function(e){if(e.target.classList.contains('x'))return;openKid(i)};
+  row.querySelector('.x').onclick=function(){if(st.kids[i].done||confirmDel(i)){st.kids.splice(i,1);save();renderList()}};
+  k.appendChild(row)});
+ $('cDone').textContent=fa(done);$('cAll').textContent=fa(st.kids.length);$('cBar').style.width=(st.kids.length?done/st.kids.length*100:0)+'%';
+ $('emptyBox').style.display=st.kids.length?'none':'';var sf=$('sign').parentNode;(st.kids.length?$('signBox'):$('emptyBox').querySelector('.fields')).appendChild(sf);$('lSub').style.display=st.kids.length?'none':'';$('addOne').style.display=st.kids.length?'':'none'}
+function confirmDel(i){return true}
+function addNames(txt){txt.split(/\n|،|,/).map(clean).filter(Boolean).forEach(function(n){if(!st.kids.some(function(c){return c.name===n}))st.kids.push({name:n})});save();renderList()}
+$('bulkAdd').onclick=function(){if(!clean($('bulk').value)){$('bulk').focus();$('bulk').placeholder='اول اسم دانش‌آموزها رو اینجا بنویس یا بچسبون';return}addNames($('bulk').value);$('bulk').value=''};
+$('oneAdd').onclick=function(){addNames($('oneName').value);$('oneName').value=''};
+$('oneName').onkeydown=function(e){if(e.key==='Enter')$('oneAdd').onclick()};
+function nextKid(){for(var j=1;j<=st.kids.length;j++){var i=(st.cur+j)%st.kids.length;if(!st.kids[i].done)return i}return -1}
+function openKid(i){st.cur=i;var c=st.kids[i];D=c.d?JSON.parse(JSON.stringify(c.d)):blank();
+ if(c.done&&D.msg){renderOut();show('out')}else{renderNote();show('note')}}
+
+// ---------- note (all taps)
+function renderNote(){var k=kidName(),c=st.kids[st.cur];
+ $('nStep').textContent=c.name;$('nTitle').textContent='درباره‌ی '+k+' چی می‌خوای بگی؟';
+ seg('kind',D,'kind',function(){D.obs=[];D.obsOwn='';renderNote();keep();nav()});
+ opts('topic',TOPICS,function(v){return D.topic===v},function(v){if(D.topic!==v){D.topic=v;D.obs=[];D.obsOwn='';}renderNote();keep();nav()});
+ var praise=D.kind==='praise',list=(praise?GOOD:OBS)[D.topic]||[];
+ $('obsSec').style.display=D.topic?'':'none';
+ $('obsT').textContent=praise?'از چیش تعریف کنیم؟':'چی دیدی؟';
+ opts('obs',list,function(v){return D.obs.indexOf(v)>=0},function(v){var i=D.obs.indexOf(v);if(i>=0)D.obs.splice(i,1);else{D.obs.push(v);if(D.obs.length>2)D.obs.shift()}keep();nav()});
+ $('obs').style.display=list.length?'':'none';
+ var od=$('obsOwnD');od.open=!list.length||!!clean(D.obsOwn);$('obsOwn').value=D.obsOwn;warnObs();
+ $('strSec').style.display=D.topic?'':'none';
+ $('strT').textContent=praise?'یه خوبی دیگه هم داره؟':'یه نقطه‌ی قوتش';$('strS').textContent=praise?'اختیاری':'پیام با این شروع می‌شه';
+ opts('str',STR,function(v){return D.str===v},function(v){D.str=D.str===v?'':v;keep();nav()});
+ $('strOwn').value=D.strOwn;
+ }
+function labelsIn(t){var out=[];LABELS.forEach(function(L){var m=t.match(L[0]);if(m)out.push({word:m[0],sug:L[2]})});return out}
+function warnObs(){var L=labelsIn(D.obsOwn+' '+D.strOwn),h='';
+ if(L.length)h='<div class="alert bad"><b>«'+L.map(function(y){return esc(y.word)}).join('»، «')+'» برچسبه.</b>به جاش بنویس دقیقاً چی دیدی، مثلاً: «'+esc(L[0].sug[0])+'».</div>';
+ $('obsWarn').innerHTML=h}
+$('obsOwn').oninput=function(){D.obsOwn=$('obsOwn').value;warnObs();keep();nav()};
+$('strOwn').oninput=function(){D.strOwn=$('strOwn').value;if(clean(D.strOwn))D.str='';warnObs();keep();nav();opts('str',STR,function(v){return D.str===v},function(v){D.str=D.str===v?'':v;keep();nav()})};
+function obsText(){var a=D.obs.slice();if(clean(D.obsOwn))a.push(nodot(D.obsOwn).replace(/^(این روزها|این مدت|اخیراً|این هفته)\s*/,''));return a.join(' و ')}
+function strText(){return clean(D.strOwn)?nodot(D.strOwn):D.str}
+function noteOk(){if(!D.topic)return false;if(!obsText())return false;if(labelsIn(D.obsOwn+' '+D.strOwn).length)return false;if(D.kind==='grow'&&!strText())return false;return true}
+
+// ---------- compose
+function tipList(){return (D.kind==='praise'?PRAISE_TIPS:(TIPS[D.topic]||TIPS.other)).map(function(t){return t.replace('{kid}',kidName())})}
+function greetLine(){var g=GREET.filter(function(x){return x.v===st.greet})[0]||GREET[0];return g.t.replace('{kid}',kidName())+'،'}
+function compose(){var k=kidName(),w=st.tone==='warm',TT=TOPICS.filter(function(x){return x.v===D.topic})[0]||{},TI=TT['in'],L=[];
+ var tk=D.kind+':'+D.topic;if(!D.tips||D.tipsFor!==tk){var tl=tipList();D.tips=tl.slice(0,D.kind==='praise'?2:3);D.tipsFor=tk}
+ L.push(greetLine());L.push('');
+ L.push(dot(clean($('open').value))||(w?'امیدوارم حالتون خوب باشه.':'با سلام و احترام.'));
+ var str=strText(),obs=obsText();
+ if(D.kind==='praise'){
+  L.push(w?'می‌خواستم یه خبر خوب از '+k+' بهتون بدم: این روزها '+obs+'.':'خواستم خبر خوبی از '+k+' خدمتتون بدم: این روزها '+obs+'.');
+  if(str)L.push(w?'تازه '+str+'، و این برام خیلی ارزشمنده.':'همچنین '+str+' و این برای من خیلی ارزشمنده.');
+  L.push('');L.push(w?'برای اینکه این حس خوب ادامه پیدا کنه:':'برای ادامه‌ی این مسیر:');
+ } else {
+  L.push(w?'می‌خواستم کمی از '+k+' توی کلاس براتون بگم. اول اینکه '+str+'؛ این رو توی کلاس خیلی خوب می‌بینم.':'خواستم گزارش کوتاهی از '+k+' در کلاس خدمتتون بدم. اول اینکه '+str+'؛ این رو در کلاس به‌خوبی می‌بینم.');
+  L.push((w?(TI?TI+'، ':'')+'یه جایی هست که با کمک هم می‌تونیم بهترش کنیم: ':(TI?TI.replace('توی','در')+'، ':'')+'موردی هست که با همراهی شما می‌تونیم بهترش کنیم: ')+obs+'.');
+  L.push(w?'من هم توی کلاس حواسم بهش هست و کمکش می‌کنم.':'من هم در کلاس پیگیر این موضوع هستم.');
+  L.push('');L.push(w?'اگه بشه، توی خونه این چند کار کوچیک خیلی کمک می‌کنه:':'خواهش می‌کنم در صورت امکان این چند کار کوچک رو در خونه انجام بدید:');
+ }
+ D.tips.forEach(function(t,i){L.push(fa(i+1)+'. '+t)});
+ L.push('');
+ if(D.kind==='grow')L.push(w?'هر دانش‌آموز با سرعت خودش پیش می‌ره و '+k+' هم داره پیش می‌ره؛ با همراهی شما مطمئنم زود نتیجه‌ش رو می‌بینیم.':'هر دانش‌آموز با سرعت خودش پیش می‌ره و با همراهی شما، به‌زودی پیشرفت '+k+' رو می‌بینیم.');
+ L.push(w?'اگه سؤالی داشتید، خوشحال می‌شم بیشتر صحبت کنیم.':'اگر مایل بودید بیشتر صحبت کنیم، در خدمتتون هستم.');
+ L.push(dot(clean($('close').value))||(w?'ممنونم که همراه ما هستید.':'از همراهی شما سپاسگزارم.'));
+ if(clean($('sign').value))L.push(clean($('sign').value));
+ return L.join('\n')}
+function renderOut(){$('tipsNote').textContent=D.edited?'متن رو دستی عوض کردی؛ کارهای خونه رو هم همون بالا توی متن عوض کن.':'';$('oTitle').textContent='پیام برای خانواده‌ی '+kidName();$('msg').value=D.msg;$('cpMsg').textContent='';
+ var b=$('tips');b.innerHTML='';tipList().forEach(function(t){var on=(D.tips||[]).indexOf(t)>=0;var l=document.createElement('label');l.className='tip'+(on?' on':'');l.innerHTML='<input type="checkbox"'+(on?' checked':'')+'><span>'+esc(t)+'</span>';
+  if(D.edited){l.querySelector('input').disabled=true}l.querySelector('input').onchange=function(e){var i=D.tips.indexOf(t);if(e.target.checked&&i<0)D.tips.push(t);if(!e.target.checked&&i>=0)D.tips.splice(i,1);l.classList.toggle('on',e.target.checked);D.msg=compose();$('msg').value=D.msg;keep()};b.appendChild(l)})}
+function lockTips(){[].forEach.call($('tips').querySelectorAll('input'),function(x){x.disabled=true});$('tipsNote').textContent='متن رو دستی عوض کردی؛ کارهای خونه رو هم همون بالا توی متن عوض کن.'}
+$('msg').oninput=function(){D.msg=$('msg').value;if(!D.edited){D.edited=true;lockTips()}keep()};
+function copyTxt(t){function ok(v){$('cpMsg').textContent=v?'کپی شد ✓ حالا توی پیام‌رسان بچسبونش.':'کپی نشد؛ متن رو انتخاب کن و دستی کپی کن.'}
+ function fb(){var a=$('msg');a.focus();a.select();try{ok(document.execCommand('copy'))}catch(e){ok(false)}}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){ok(true)},fb);else fb()}
+$('cp').onclick=function(){copyTxt($('msg').value)};
+$('share').onclick=function(){var t=$('msg').value;if(navigator.share)navigator.share({text:t}).catch(function(){});else copyTxt(t)};
+['sign','open','close'].forEach(function(id){$(id).oninput=function(){save();nav()}});
+
+// Telegram's own confirm box: the browser one doesn't show in every Telegram app
+function wipe(){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}
+$('reset').onclick=function(){var q='همه‌ی اسم‌ها و پیام‌ها پاک بشه؟',tg=window.Telegram&&Telegram.WebApp;
+ if(tg&&tg.initData&&tg.showConfirm&&tg.isVersionAtLeast&&tg.isVersionAtLeast('6.2'))tg.showConfirm(q,function(ok){if(ok)wipe()});else if(confirm(q))wipe()};
+load();
+opts('greet',GREET,function(v){return st.greet===v},function(v){st.greet=v;save()});seg('tone',st,'tone',save);renderList();
+show('list',true);
+})();
+</script>
+<!-- Jobgrade gate: tools are free for members of the Jobgrade channel, and work only inside Telegram -->
+<style>
+.jg-gate{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;background:#0b1424;color:#fff;display:flex;align-items:center;justify-content:center;padding:24px;direction:rtl;font:16px/1.8 Est,Vazirmatn,Tahoma,sans-serif;overflow:auto}
+.jg-gate .bx{max-width:420px;width:100%;text-align:center}
+.jg-gate .em{font-size:64px;line-height:1.2}
+.jg-gate h2{font-size:24px;font-weight:900;margin:10px 0 6px;line-height:1.5}
+.jg-gate p{margin:0 0 18px;color:#c9d6e6;font-size:15.5px}
+.jg-gate a,.jg-gate button{display:block;width:100%;font:inherit;font-size:17px;font-weight:700;border-radius:16px;padding:14px 10px;margin:10px 0 0;cursor:pointer;text-decoration:none;border:0;min-height:54px}
+.jg-gate .go{background:#f77f00;color:#fff}
+.jg-gate .ok{background:transparent;color:#fff;border:1.5px solid #4a6382}
+.jg-gate .alt{margin:6px 0 0;color:#c9d6e6;font-size:14.5px;line-height:2}
+.jg-gate .alt{opacity:.75}.jg-gate .alt.on{opacity:1}
+.jg-gate .alt button{display:inline;width:auto;min-height:0;margin:0;padding:2px 6px;background:none;color:#3fc1cb;text-decoration:underline;font-size:14.5px;font-weight:700}
+.jg-gate .alt b{direction:ltr;unicode-bidi:isolate}
+.jg-gate ol.st{text-align:right;margin:0;padding:16px 38px 16px 16px;background:rgba(255,255,255,.06);border-radius:16px;font-size:16.5px;line-height:2.1}
+.jg-gate ol.st{list-style:persian}
+.jg-gate ol.st li{margin:4px 0}
+.jg-gate ol.st b{unicode-bidi:isolate}
+.jg-gate .msg{min-height:1.8em;margin:12px 0 0;color:#ffd2a1;font-size:14.5px}
+.jg-gate .spin{width:40px;height:40px;margin:8px auto;border-radius:50%;border:4px solid rgba(255,255,255,.15);border-top-color:#3fc1cb;animation:jgsp 1s linear infinite}
+@keyframes jgsp{to{transform:rotate(360deg)}}
+</style>
+<script>
+(function(){
+  var SLUG='teacher',BOT='JobgradeBot',API='https://jobgrade-ai.ali-jaccobi.workers.dev/gate',CH='https://t.me/jobgrademe',DAY=864e5,MK='jg-mem';
+  var tg=window.Telegram&&Telegram.WebApp, init=tg&&tg.initData, el=null, busy=false;
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function box(html){if(!el){el=document.createElement('div');el.className='jg-gate';document.body.appendChild(el)}el.innerHTML='<div class="bx">'+html+'</div>';document.documentElement.style.overflow='hidden'}
+  function close(){if(el){el.remove();el=null}document.documentElement.style.overflow=''}
+  if(!init){ // outside Telegram: send people to the bot
+    box('<div class="em">📲</div><h2>این ابزار فقط داخل تلگرام کار می‌کنه</h2><p>ابزارهای جاب‌گرید رایگانن و توی ربات تلگرام جاب‌گرید باز می‌شن.</p><a class="go" href="https://t.me/'+BOT+'?startapp='+SLUG+'">باز کردن توی تلگرام</a>');
+    return;
+  }
+  function wall(t){
+    // plain steps, no buttons: in-app buttons to the channel don't work on every phone (Ali, 1 Dec)
+    box('<div class="em">🎁</div><h2>ابزار رایگانه، فقط عضو کانال شو</h2><p>همه‌ی ابزارهای جاب‌گرید برای اعضای کانال رایگانن.</p><ol class="st"><li>این صفحه رو ببند.</li><li>برو توی کانال جاب‌گرید <b dir="ltr">@jobgrademe</b> و پایین کانال <b>«Join»</b> یا <b>«عضویت»</b> رو بزن.</li><li>دوباره روی لینک ابزار بزن. این بار ابزار باز می‌شه.</li></ol>');
+  }
+  var joined=false, walled=false;
+  function check(after,loud){
+    if(busy)return;busy=true;
+    if(loud){var m=document.getElementById('jgMsg');if(m)m.textContent='یه لحظه، دارم چک می‌کنم…'}
+    var done=false,t=setTimeout(function(){if(!done){done=true;busy=false;if(!walled)close();else{var m=document.getElementById('jgMsg');if(m)m.textContent='اتصال کنده؛ چند ثانیه‌ی دیگه دوباره بزن.'}}},6000);
+    fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:init,tool:SLUG,after:!!after})})
+    .then(function(r){return r.json()}).catch(function(){return {member:null}})
+    .then(function(d){
+      if(done)return;done=true;clearTimeout(t);busy=false;
+      if(d.member===true){put(MK,String(Date.now()));close();walled=false;try{tg.HapticFeedback.notificationOccurred('success')}catch(e){}return}
+      if(d.member!==false){if(!walled)close();else{var m=document.getElementById('jgMsg');if(m)m.textContent='الان نتونستم چک کنم؛ چند ثانیه‌ی دیگه دوباره بزن.'}return} // server or Telegram problem: never trap a member
+      walled=true;wall();
+    });
+  }
+  var last=+(get(MK)||0);
+  if(Date.now()-last<DAY)return;            // checked today: nothing to show
+  if(!last)box('<div class="spin"></div><p>یه لحظه…</p>');  // first visit: wait for the answer
+  check(false,false);
+  // coming back from the channel: check again by itself
+  function back(){if(walled)check(true,false)}
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')back()});
+  try{tg.onEvent('activated',back)}catch(e){}
+})();
+</script>
+<!-- Jobgrade Mini App bar: back to catalog + add to home screen -->
+<style>
+:root{--line:#b8c6d6}
+@media(prefers-color-scheme:dark){html:not([data-theme=light]){--line:#4a6382;--field:#16243a}}
+html[data-theme=dark]{--line:#4a6382;--field:#16243a}
+html[data-theme=light]{--line:#b8c6d6}
+input[type=text],input[type=number],input[type=time],input[type=date],select,textarea{border-width:1.5px!important}
+.big{grid-template-columns:repeat(auto-fit,minmax(13em,1fr))!important;row-gap:18px!important}
+.big b{font-size:clamp(24px,2.6vw,32px)!important;white-space:normal!important;overflow-wrap:anywhere}
+@media(max-width:420px){.ruler .mk{font-size:12px}}
+.jg-bar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px max(4vw,12px);background:#14233b;color:#fff;font:14px/1.4 Est,Vazirmatn,Tahoma,sans-serif;direction:rtl}
+.jg-bar a,.jg-bar button{font:inherit;font-size:14px;color:#fff;background:rgba(255,255,255,.12);border:0;border-radius:20px;padding:7px 14px;min-height:36px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.jg-bar button.jg-add{background:#f77f00;font-weight:700}
+.jg-bar button[disabled]{background:rgba(255,255,255,.12);font-weight:400;cursor:default}
+.jg-tip{display:none;background:#fff1e3;color:#14233b;font:14px/1.7 Est,Vazirmatn,Tahoma,sans-serif;padding:10px max(4vw,12px);direction:rtl;border-bottom:1px solid #f3c99b}
+.jg-tip.on{display:block}
+</style>
+<script>
+(function(){
+  var SLUG='teacher', BOT='JobgradeBot', DIRECT=[]; // DIRECT: tools that have their own BotFather /newapp link
+  var tg=window.Telegram&&Telegram.WebApp; var inTg=!!(tg&&tg.initData);
+  var fromCat=false; try{fromCat=sessionStorage.getItem('jg_cat')==='1'}catch(e){}
+  var bar=document.createElement('div'); bar.className='jg-bar';
+  bar.innerHTML='<a href="../index.html" class="jg-all">🧰 همه‌ی ابزارها</a><button type="button" class="jg-add">📲 افزودن به صفحه‌ی گوشی</button>';
+  var tip=document.createElement('div'); tip.className='jg-tip';
+  document.body.insertBefore(tip,document.body.firstChild); document.body.insertBefore(bar,document.body.firstChild);
+  var btn=bar.querySelector('.jg-add');
+  function added(){btn.textContent='✓ روی صفحه‌ی گوشیت هست';btn.disabled=true}
+  function showTip(t){tip.innerHTML=t;tip.classList.add('on')}
+  if(inTg){
+    tg.ready(); tg.expand();
+    var de=document.documentElement; if(!de.dataset.theme&&tg.colorScheme)de.dataset.theme=tg.colorScheme;
+    try{tg.setHeaderColor('#14233b');tg.setBackgroundColor('#ffffff')}catch(e){}
+    tg.BackButton.show(); tg.BackButton.onClick(function(){location.href='../index.html'});
+    bar.querySelector('.jg-all').style.display='none';
+    var can=tg.isVersionAtLeast&&tg.isVersionAtLeast('8.0');
+    if(!can){btn.style.display='none';bar.style.display='none'}
+    else{
+      tg.checkHomeScreenStatus(function(st){ if(st==='added'&&!fromCat)added(); if(st==='unsupported'){btn.style.display='none';bar.style.display='none'} });
+      tg.onEvent('homeScreenAdded',added);
+      btn.onclick=function(){
+        // From the catalog we are inside the catalog app; open this tool's own app so the shortcut opens this tool.
+        if(fromCat&&BOT&&DIRECT.indexOf(SLUG)>=0){tg.openTelegramLink('https://t.me/'+BOT+'/'+SLUG+'?startapp=home');}
+        else tg.addToHomeScreen();
+      };
+      var sp=tg.initDataUnsafe&&tg.initDataUnsafe.start_param;
+      if(sp==='home'&&!fromCat)setTimeout(function(){tg.addToHomeScreen()},600);
+    }
+  }else{
+    var ev=null;
+    window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e});
+    if(window.matchMedia('(display-mode: standalone)').matches){bar.style.display='none'}
+    btn.onclick=function(){
+      if(ev){ev.prompt();ev=null;return}
+      var ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
+      showTip(ios?'در Safari دکمه‌ی اشتراک‌گذاری (مربع با فلش رو به بالا) رو بزن، بعد «Add to Home Screen».'
+                 :'از منوی سه‌نقطه‌ی مرورگر، گزینه‌ی «Add to Home screen» یا «Install app» رو بزن.');
+    };
+  }
+})();
+</script>
+<!-- Jobgrade sync: keeps each user's progress on Jobgrade's server (by Telegram account), so it survives other devices -->
+<style>
+.jg-note{display:flex;gap:8px;align-items:center;justify-content:space-between;background:#eef3fa;color:#3b4b63;font:13px/1.6 Est,Vazirmatn,Tahoma,sans-serif;padding:6px max(4vw,12px);direction:rtl;border-bottom:1px solid #d8e2ef}
+.jg-note button{font:inherit;font-size:15px;background:none;border:0;color:inherit;cursor:pointer;padding:2px 8px;min-height:30px}
+@media(prefers-color-scheme:dark){html:not([data-theme=light]) .jg-note{background:#182740;color:#b9c6d8;border-color:#26385a}}
+html[data-theme=dark] .jg-note{background:#182740;color:#b9c6d8;border-color:#26385a}
+</style>
+<script>
+(function(){
+  var SLUG='teacher', API='https://jobgrade-ai.ali-jaccobi.workers.dev/sync';
+  function J(k){try{return JSON.parse(localStorage.getItem(k)||'null')||{}}catch(e){return {}}}
+  // which saved keys belong to each tool, and how far the user got (for the dashboard)
+  var CFG={
+    pricing:{keys:['jg-tool-001-v3','jg-rate-v1'],stage:function(){var d=J('jg-tool-001-v3'),r=J('jg-rate-v1'),s=d.step||1;
+      return {step:s,total:7,done:s>=7,info:{'خدمت':d.service||'','نوع':d.kind||'','نرخ ساعتی (هزار تومان)':r.rateK||''}}}},
+    email:{keys:['jg-tool-019-v1'],stage:function(){var d=J('jg-tool-019-v1'),s=d.step||1;
+      return {step:s,total:5,done:s>=5&&!!(d.vers&&d.vers.length),info:{'هدف':d.goal||'','رابطه':d.rel||''}}}},
+    aiguide:{keys:['jg-tool-020-v1'],stage:function(){var d=J('jg-tool-020-v1'),n=(d.done||[]).length;
+      return {step:n,total:9,done:n>=9,info:null}}},
+    teacher:{keys:['jg-tool-024-v3'],stage:function(){var k=J('jg-tool-024-v3').kids||[],n=k.filter(function(c){return c.done}).length;
+      return {step:n,total:Math.max(k.length,1),done:k.length>0&&n>=k.length,info:{'دانش‌آموز':k.length}}}},
+    english:{keys:['jg-tool-022-v1'],stage:function(){var P=J('jg-tool-022-v1').P||{},n=0,st=0;
+      Object.keys(P).forEach(function(k){if(P[k].s>=4&&(P[k].qd||P[k].best>0))n++;st+=P[k].stars||0});
+      return {step:n,total:6,done:n>=6,info:{'ستاره':st}}}}
+  };
+  var c=CFG[SLUG], tg=window.Telegram&&Telegram.WebApp, init=tg&&tg.initData;
+  if(!c||!init)return; // outside Telegram: progress stays on this device only
+  var TS='jg-sync-'+SLUG, DIRTY='jg-dirty-'+SLUG, set=localStorage.setItem.bind(localStorage);
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+
+  // one short line so users know their progress is kept
+  if(!get('jg-note-ok')){
+    var n=document.createElement('div');n.className='jg-note';
+    n.innerHTML='<span>🔒 برای ذخیره‌ی پیشرفتت، اطلاعات استفاده‌ات پیش جاب‌گرید نگه داشته می‌شه.</span><button type="button" aria-label="بستن">✕</button>';
+    n.querySelector('button').onclick=function(){n.remove();try{set('jg-note-ok','1')}catch(e){}};
+    var bar=document.querySelector('.jg-bar');
+    if(bar&&bar.parentNode)bar.parentNode.insertBefore(n,bar.nextSibling);else document.body.insertBefore(n,document.body.firstChild);
+  }
+
+  function post(o,keep){
+    o.initData=init;o.tool=SLUG;var s=c.stage();o.step=s.step;o.total=s.total;o.done=s.done;o.info=s.info;
+    return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o),keepalive:!!keep}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});
+  }
+  var timer=null, busy=false;
+  function push(keep){
+    clearTimeout(timer);timer=null;
+    if(!get(DIRTY))return;
+    var st={};c.keys.forEach(function(k){var v=get(k);if(v!=null)st[k]=v});
+    try{localStorage.removeItem(DIRTY)}catch(e){}
+    post({op:'save',state:st},keep).then(function(r){if(r&&r.ts){try{set(TS,String(r.ts))}catch(e){}}else{try{set(DIRTY,'1')}catch(e){}}});
+  }
+  // every save of this tool's keys is sent to the server a moment later
+  localStorage.setItem=function(k,v){
+    var old=get(k);set(k,v);
+    if(c.keys.indexOf(k)>=0&&old!==String(v)){try{set(DIRTY,'1')}catch(e){}clearTimeout(timer);timer=setTimeout(push,2000)}
+  };
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'&&timer)push(true)});
+  window.addEventListener('pagehide',function(){if(timer)push(true)});
+
+  post({op:'open'}).then(function(r){
+    if(!r)return;
+    var mine=+(get(TS)||0);
+    if(get(DIRTY)){push();return}              // unsent changes on this device win
+    if(r.state&&r.ts>mine){                     // newer progress from another device
+      var changed=false;
+      Object.keys(r.state).forEach(function(k){if(c.keys.indexOf(k)>=0&&get(k)!==r.state[k]){set(k,r.state[k]);changed=true}});
+      set(TS,String(r.ts));
+      var g='jg-reloaded-'+SLUG;
+      if(changed&&!sessionStorage.getItem(g)){try{sessionStorage.setItem(g,'1')}catch(e){}location.reload()}
+      return;
+    }
+    if(!r.state){var any=c.keys.some(function(k){return get(k)!=null});if(any){try{set(DIRTY,'1')}catch(e){}push()}}
+  });
+})();
+</script>
+</body>
+</html>
